@@ -1,0 +1,1 @@
+(the user, 2026-11-29: move the pins in dependent repos, re-test for possible regressions) Move XETAL_ML_COMMIT from bd178dec to X_eTaL-ML main 39f9ebe, which pins X_eTaL bcdd3530 (from abdd371d) and brings libs/HC (hc:s_inkhorn and the rest of FM13); XETAL_LIBRARIES_COMMIT stays bf9e200b. just gate --full; the pin file in its own commit; mark FM13 landed if HC works here.
