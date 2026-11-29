@@ -530,7 +530,8 @@ Python's figures quoted as the user's own runs. Timed: 2.4 ms per
 layer per training step natively, so the 48-layer training is done
 offline by X_eTaL and replayed, with a short live run on the page.
 The pin stays at bd178de: nothing asked has landed; it moves when
-FM13 does.
+FM13 does. (It moved on 2026-11-29 to 39f9ebe, with FM13 landed:
+libs/HC; step dynamic-training is no longer blocked.)
 
 | # | Step slug | Delivers |
 | - | --------- | -------- |

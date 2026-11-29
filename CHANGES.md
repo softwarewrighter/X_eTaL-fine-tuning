@@ -13,6 +13,7 @@ archive), `pin` a move of the X_eTaL-ML pin.
 
 ## 2026-11-29
 
+- `docs` ask FM13 (Hyper-Connections and mHC) landed: X_eTaL-ML's libs/HC is at the pin and `hc:s_inkhorn` runs here; step dynamic-training no longer blocked; the demos' written-out pieces stay until a step moves them onto HC. README's status and asks rows, the plan's pin note
 - `pin` X_eTaL-ML pinned at 39f9ebe (from bd178de; step xetal-bump-bcdd353, the user: move the pins in the dependent repositories, re-test for regressions), which pins X_eTaL bcdd3530 (from abdd371d: the new built-ins `w_ithout` and `e_nlist`, empty text filled with spaces under `t_ake` and `r_eshape`) and brings its libraries HC (FM13), MoE and QLoRA and VeRA in LoRA; X_eTaL-libraries stays at bf9e200. `just gate --full`, part by part: every program prints the same under the old pins and the new, byte for byte; the pages build; every page's web tests (but two), wasm32 build and browser baseline pass; the failures are the ones before the move, not reblessed: the 9 baselines that record an absolute draw path of the author's machine, and the last-digit float differences of baselines recorded on macOS (13 of 14 CLI baselines in all; the web tests of lora-hello and training-at-depth that compare with them). The lockfiles take X_eTaL's new crates (xetal-progression, xetal-range)
 
 ## 2026-11-25
