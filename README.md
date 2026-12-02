@@ -9,6 +9,9 @@ the eXperimental Extensible Typed Array Language: lessons a beginner
 can follow, with every number computed by a short array program you
 can read.
 
+**Blog series: [Deep Learning](https://blog.softwarewrighter.com/series/#deep-learning)** -- research papers
+reproduced and analyzed in X_eTaL.
+
 ## Summary
 
 Fine-tuning changes what a trained model does by changing some of its

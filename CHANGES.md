@@ -11,6 +11,10 @@ documentation, `plan` saga planning and reordering, `release`
 milestone release, `chore` agentrail bookkeeping (step complete, saga
 archive), `pin` a move of the X_eTaL-ML pin.
 
+## 2026-12-02
+
+- 12:54 `docs` README: a link to the Deep Learning blog series (https://blog.softwarewrighter.com/series/#deep-learning), research papers reproduced and analyzed in X_eTaL (the user).
+
 ## 2026-11-29
 
 - `chore` saga step xetal-bump-bcdd353 added to the mhc saga and closed against the pin and docs commits (adding it set the completed saga back to active)
