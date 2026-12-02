@@ -149,3 +149,8 @@ serve slug port="8212": xetal
 # The pre-commit gate: the cheap checks and what the change touches; just gate --full for everything
 gate *args:
     scripts/gate.sh "$@"
+
+# CHANGES.md in the common form (the checker checks itself first)
+check-changes:
+    scripts/py scripts/check-changes.py --self-test
+    scripts/py scripts/check-changes.py

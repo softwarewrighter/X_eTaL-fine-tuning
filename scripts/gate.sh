@@ -107,6 +107,8 @@ fi
 # American spellings only (the checker checks itself first).
 "$root/scripts/py" "$root/scripts/check-spelling.py" --self-test
 "$root/scripts/py" "$root/scripts/check-spelling.py"
+"$root/scripts/py" "$root/scripts/check-changes.py" --self-test
+"$root/scripts/py" "$root/scripts/check-changes.py"
 md=(README.md CHANGES.md docs/plan.md docs/new-eyes.md docs/xetal-ML-asks.md docs/xetal-libraries-asks.md docs/xetal-extensions-asks.md shared/lesson/README.md libs/README.md)
 [ -e docs/xetal-asks.md ] && md+=(docs/xetal-asks.md)
 for f in demos/*/README.md libs/*/README.md libs/*/docs/README.md; do [ -e "$f" ] && md+=("$f"); done
