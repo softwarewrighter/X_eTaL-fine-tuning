@@ -59,8 +59,8 @@ fn every_sum_the_page_can_write_out_adds_up() {
         let lab = run(Settings { r }).unwrap();
         let sizes = [N, r, N, N];
         assert!(lab.sum(0, 0).is_none(), "the input is given, not worked out");
-        for stage in 1..4 {
-            for k in 0..sizes[stage] {
+        for (stage, &size) in sizes.iter().enumerate().skip(1) {
+            for k in 0..size {
                 let (a, b, products, total) = lab.sum(stage, k).unwrap();
                 assert_eq!((a.len(), b.len()), (products.len(), products.len()));
                 for (p, (a, b)) in products.iter().zip(a.iter().zip(&b)) {

@@ -13,7 +13,7 @@ fn at_the_first_preset_the_page_runs_the_command_lines_program() {
     assert_eq!(include_str!("../../reg/cli-lora-training.out").lines().filter(|l| !l.starts_with("drawn ")).count(), PRINTED);
     for p in presets().iter().skip(1) {
         let changed = with(p).lines().zip(PROGRAM.lines()).filter(|(a, b)| a != b).count();
-        assert!(changed >= 1 && changed <= 6, "{}: {changed} lines changed", p.title);
+        assert!((1..=6).contains(&changed), "{}: {changed} lines changed", p.title);
     }
 }
 
@@ -55,7 +55,7 @@ fn every_preset_replays_to_the_same_record() {
         assert!(a.b_at(0).iter().all(|v| *v == 0.0));
         assert!(a.d_at(0).iter().all(|v| *v == 0.0));
         assert_eq!(a.loss_t[0], a.before);
-        assert_eq!(p.n + HELD <= 12, true);
+        assert!(p.n + HELD <= 12);
     }
 }
 

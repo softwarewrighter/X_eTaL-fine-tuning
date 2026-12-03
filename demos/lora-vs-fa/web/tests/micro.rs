@@ -61,7 +61,7 @@ fn the_narrator_speaks_from_the_numbers_without_a_verdict() {
         assert!(t.contains("measured") || t.contains("analytical"), "unmarked: {t}");
     }
     assert!(texts[2].contains("its update did not leave the subspace"), "{}", texts[2]);
-    assert_eq!(r.fit_same(), false);
+    assert!(!r.fit_same());
     let (lo, hi) = r.old_extremes();
     assert_ne!(lo, hi);
     let old: Vec<f64> = r.records().iter().map(|x| x.last()[2]).collect();

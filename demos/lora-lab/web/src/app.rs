@@ -101,9 +101,16 @@ fn sum_of(g: &Lab, picked: Option<(usize, usize)>, step: usize, mode: Mode) -> H
     </> }
 }
 
+/// The square of a stage picked (stage, number), and what picks one.
+struct Picking {
+    picked: Option<(usize, usize)>,
+    onpick: Callback<(usize, usize)>,
+}
+
 /// The calculation a stage at a time, with each stage's numbers as a
 /// picture whose squares can be clicked.
-fn stepping(g: &Lab, step: usize, onstep: Callback<usize>, picked: Option<(usize, usize)>, onpick: Callback<(usize, usize)>, chosen: &Option<String>, mode: Mode, linker: &Linker) -> Html {
+fn stepping(g: &Lab, step: usize, onstep: Callback<usize>, picking: Picking, chosen: &Option<String>, mode: Mode, linker: &Linker) -> Html {
+    let Picking { picked, onpick } = picking;
     let stages = &g.trace.stages;
     let maps: Vec<Matrix> = stages.iter().map(|s| column(&s.items)).collect();
     let scale = largest(&maps.iter().collect::<Vec<_>>());
@@ -230,7 +237,7 @@ pub fn app() -> Html {
         Err(e) => html! { <pre class="err">{ e.clone() }</pre> },
         Ok(g) => html! { <>
             { part(1, "The layer's numbers", layer(g, &chosen)) }
-            { part(2, "The calculation, one stage at a time", stepping(g, *step, onstep, *picked, onpick, &chosen, *mode, &linker)) }
+            { part(2, "The calculation, one stage at a time", stepping(g, *step, onstep, Picking { picked: *picked, onpick }, &chosen, *mode, &linker)) }
             { when(*mode, Mode::Explorer, part(3, "The formulas, letter by letter", formulas(g, &chosen, onchoose))) }
             { part(if mode.shows(Mode::Explorer) { 4 } else { 3 }, "Change the rank", html! { <>
                 { p(text::RANK[0]) }

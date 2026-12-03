@@ -276,7 +276,7 @@ pub fn app() -> Html {
     let step = use_state(|| number("stage", 1, 6).map_or(0, |n| n - 1));
     let at = use_state(|| param("record").and_then(|p| p.parse::<usize>().ok()));
     let settings: Settings = all[*chosen].clone();
-    let result = use_memo(settings.clone(), |s| run(s));
+    let result = use_memo(settings.clone(), run);
     let linker = Linker::of(PROGRAM);
     let onmode = { let mode = mode.clone(); Callback::from(move |m| mode.set(m)) };
     let onstep = { let step = step.clone(); Callback::from(move |s| step.set(s)) };

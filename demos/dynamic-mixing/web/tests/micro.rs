@@ -28,7 +28,7 @@ fn the_gating_factor_lets_the_input_in_and_the_gradient_checks() {
     let mut last = 0.0;
     for a in ALPHAS {
         let r = run(a).unwrap();
-        assert_eq!(r.checks[0].ok, true, "the gradient at {a}: {}", r.checks[0].line);
+        assert!(r.checks[0].ok, "the gradient at {a}: {}", r.checks[0].line);
         for i in 0..r.written.len() {
             let (w, c) = (r.written[i], r.central[i]);
             assert!((w - c).abs() <= 1e-8f64.max(1e-3 * c.abs()), "{a} entry {i}: {w} vs {c}");

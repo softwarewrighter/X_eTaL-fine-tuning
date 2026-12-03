@@ -100,12 +100,16 @@ pub struct Lab {
     pub tex: Vec<String>,
 }
 
+/// A sum behind one number of the pipeline: the factors, the numbers they
+/// multiply, the products and their total.
+pub type Sum = (Vec<f64>, Vec<f64>, Vec<f64>, f64);
+
 impl Lab {
     /// The factors, the products and the total of the sum behind number
     /// `k` (from 0) of stage `stage` (from 0: x, h, u, y), or None for
     /// the input, which is given and not worked out. For y the sum is
     /// the frozen table's part, W x; the adapter's part is added to it.
-    pub fn sum(&self, stage: usize, k: usize) -> Option<(Vec<f64>, Vec<f64>, Vec<f64>, f64)> {
+    pub fn sum(&self, stage: usize, k: usize) -> Option<Sum> {
         let s = &self.trace.stages;
         let (x, h) = (&s[0].items, &s[1].items);
         match stage {

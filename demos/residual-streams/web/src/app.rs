@@ -106,7 +106,7 @@ fn stack(r: &Run, chosen: usize, onpreset: Callback<usize>) -> Html {
         ("ssize48", cut(at(&r.skip_size, 48))),
     ];
     // What else the run says: a gap gone to exactly 0, or gaps grown past 1 both ways.
-    let gone = r.plain_gap.iter().any(|v| *v == 0.0) || r.skip_gap.iter().any(|v| *v == 0.0);
+    let gone = r.plain_gap.contains(&0.0) || r.skip_gap.contains(&0.0);
     let grown = at(&r.plain_gap, L) > 10.0 && at(&r.skip_gap, L) > 10.0;
     let lists = [("x0", list(&r.x0.iter().map(|v| rounded(*v, 3)).collect::<Vec<_>>())), ("x1", list(&r.x1.iter().map(|v| rounded(*v, 3)).collect::<Vec<_>>()))];
     let rows = DEPTHS.iter().map(|k| html! {
@@ -313,7 +313,7 @@ pub fn app() -> Html {
     let all = presets();
     let mode = use_state(|| Mode::from_link().unwrap_or(Mode::Beginner));
     let chosen = use_state(|| param("preset").and_then(|p| p.parse::<usize>().ok()).filter(|i| *i < 3).unwrap_or(0));
-    let mhc = use_state(|| param("hres").map_or(true, |h| !h.eq_ignore_ascii_case("hc")));
+    let mhc = use_state(|| param("hres").is_none_or(|h| !h.eq_ignore_ascii_case("hc")));
     let step = use_state(|| number("stage", 1, 9).map_or(0, |n| n - 1));
     let settings = Settings { mhc: *mhc, ..all[*chosen].clone() };
     // The run, and how long X_eTaL took over it in this browser (the

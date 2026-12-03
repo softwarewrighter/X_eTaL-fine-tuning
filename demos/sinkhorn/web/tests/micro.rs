@@ -105,7 +105,7 @@ fn the_records_are_what_the_page_reads() {
     assert_eq!(Run::at(&r.cs, TMAX, S * S), &r.h[..]);
     assert!(r.chart.starts_with("<svg"));
     assert!(r.tex.contains("\\sum"));
-    assert_eq!(check("ok: a").unwrap().ok, true);
+    assert!(check("ok: a").unwrap().ok);
     assert_eq!(check("FAIL: a: expected true, got 0").unwrap().name, "a");
     assert!(check("3 checks").is_err());
 }

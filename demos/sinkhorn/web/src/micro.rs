@@ -184,7 +184,7 @@ impl Run {
         self.trace.stages.iter().find(|s| s.label == label).map(|s| s.items.as_slice()).unwrap_or(&[])
     }
     /// Round `t` (from 1) of a per-round record of `n` numbers.
-    pub fn at<'a>(record: &'a [f64], t: usize, n: usize) -> &'a [f64] {
+    pub fn at(record: &[f64], t: usize, n: usize) -> &[f64] {
         &record[(t - 1) * n..t * n]
     }
     /// How many permutation tables carried weight (the rest are 0).
