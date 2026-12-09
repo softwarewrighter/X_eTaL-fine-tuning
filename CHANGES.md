@@ -13,6 +13,10 @@ documentation, `plan` saga planning and reordering, `release`
 milestone release, `chore` agentrail bookkeeping (step complete, saga
 archive), `pin` a move of the X_eTaL-ML pin.
 
+## 2026-12-08
+
+- 16:43 `fix` mHC compared: its shapes written as number strands (`9 10 r_eshape`, not `(9 c_at 10) r_eshape`), as the gate's literal-chain check asks (it stopped `just gate --full`); the output unchanged, the CLI and browser baselines and the native and wasm tests pass as they were
+
 ## 2026-12-02
 
 - 19:46 `build` Rust pinned at 1.100.1 in rust-toolchain.toml (with rustfmt, clippy and the wasm32 target; the user, as in X_eTaL), so every machine and agent builds and lints with one version. `just warnings` (scripts/check-warnings.sh) runs the two never-deferred checks, a warning-free `cargo build --all-targets` and `cargo clippy --all-targets --all-features -- -D warnings`, in every Cargo workspace or those named; `just toolchain-bump [VERSION]` (scripts/toolchain-bump.sh) moves the pin after `rustup update` and runs the check. docs/toolchain.md says how; CLAUDE.md points to it. At 1.100.1 clippy found findings in seven workspaces, each fixed without changing behavior: `manual_is_multiple_of` (shared/lesson), `contains` and `is_none_or` (residual-streams), elided lifetimes (sinkhorn), a redundant closure (lora-training), `assert!` for `assert_eq!` with a literal bool (lora-vs-fa, lora-training, dynamic-mixing, sinkhorn), and in lora-lab a named `Sum` type for a sum's parts, a `Picking` struct grouping the picked square with its callback (`stepping` took eight arguments) and a test loop over `sizes` by `enumerate`. `just warnings` passes for them; their tests pass.
