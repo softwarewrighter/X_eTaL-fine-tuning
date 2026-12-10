@@ -13,6 +13,10 @@ documentation, `plan` saga planning and reordering, `release`
 milestone release, `chore` agentrail bookkeeping (step complete, saga
 archive), `pin` a move of the X_eTaL-ML pin.
 
+## 2026-12-10
+
+- 12:48 `build` scripts/check-warnings.sh runs under macOS's bash 3.2: an empty skip list no longer stops it as an unbound variable under `set -u` (`just warnings` failed before checking anything when scripts/check-warnings.skip has no entries)
+
 ## 2026-12-08
 
 - 16:43 `fix` mHC compared: its shapes written as number strands (`9 10 r_eshape`, not `(9 c_at 10) r_eshape`), as the gate's literal-chain check asks (it stopped `just gate --full`); the output unchanged, the CLI and browser baselines and the native and wasm tests pass as they were
