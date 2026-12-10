@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>demos/dynamic-training/dynamic-training.xtl - X_eTaL doc</title>
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+<script defer src="search-index.js"></script>
+<script defer src="search.js"></script>
+</head>
+<body>
+<nav class="side">
+<a class="home" href="index.html">X_eTaL doc</a>
+<input id="search" type="search" autocomplete="off" placeholder="Search: a name, or a type" title="A name (mean finds m_ean), or a type: Num a =&gt; a -&gt; a -&gt; a finds +, m_ax ...">
+<h2>Files</h2>
+<h3>demos/dynamic-mixing/</h3>
+<ul>
+<li><a href="demos-dynamic-mixing-dynamic-mixing.xtl.html">dynamic-mixing.xtl</a></li>
+</ul>
+<h3>demos/dynamic-training/</h3>
+<ul>
+<li><a href="demos-dynamic-training-dynamic-training.xtl.html">dynamic-training.xtl</a></li>
+<li><a href="demos-dynamic-training-replay.xtl.html">replay.xtl</a></li>
+</ul>
+<h3>demos/gain-by-depth/</h3>
+<ul>
+<li><a href="demos-gain-by-depth-gain-by-depth.xtl.html">gain-by-depth.xtl</a></li>
+</ul>
+<h3>demos/landscape/</h3>
+<ul>
+<li><a href="demos-landscape-landscape.xtl.html">landscape.xtl</a></li>
+</ul>
+<h3>demos/lora-hello/</h3>
+<ul>
+<li><a href="demos-lora-hello-lora-hello.xtl.html">lora-hello.xtl</a></li>
+</ul>
+<h3>demos/lora-lab/</h3>
+<ul>
+<li><a href="demos-lora-lab-lora-lab.xtl.html">lora-lab.xtl</a></li>
+</ul>
+<h3>demos/lora-training/</h3>
+<ul>
+<li><a href="demos-lora-training-lora-training.xtl.html">lora-training.xtl</a></li>
+</ul>
+<h3>demos/lora-vs-fa/</h3>
+<ul>
+<li><a href="demos-lora-vs-fa-lora-vs-fa.xtl.html">lora-vs-fa.xtl</a></li>
+</ul>
+<h3>demos/mhc-compared/</h3>
+<ul>
+<li><a href="demos-mhc-compared-mhc-compared.xtl.html">mhc-compared.xtl</a></li>
+</ul>
+<h3>demos/rank-and-scaling/</h3>
+<ul>
+<li><a href="demos-rank-and-scaling-rank-and-scaling.xtl.html">rank-and-scaling.xtl</a></li>
+</ul>
+<h3>demos/residual-streams/</h3>
+<ul>
+<li><a href="demos-residual-streams-residual-streams.xtl.html">residual-streams.xtl</a></li>
+</ul>
+<h3>demos/sinkhorn/</h3>
+<ul>
+<li><a href="demos-sinkhorn-sinkhorn.xtl.html">sinkhorn.xtl</a></li>
+</ul>
+<h3>demos/training-at-depth/</h3>
+<ul>
+<li><a href="demos-training-at-depth-replay.xtl.html">replay.xtl</a></li>
+<li><a href="demos-training-at-depth-training-at-depth.xtl.html">training-at-depth.xtl</a></li>
+</ul>
+<h3>demos/welcome/</h3>
+<ul>
+<li><a href="demos-welcome-welcome.xtl.html">welcome.xtl</a></li>
+</ul>
+<h3>std/</h3>
+<ul>
+<li><a href="std-Svg.xtl.html">Svg.xtl</a></li>
+<li><a href="std-System.xtlm.html">System.xtlm</a></li>
+</ul>
+<h3>work/xetal-libraries/libs/Check/src/</h3>
+<ul>
+<li><a href="work-xetal-libraries-libs-Check-src-Check.xtl.html">Check.xtl</a></li>
+<li><a href="work-xetal-libraries-libs-Check-src-Check.xtlm.html">Check.xtlm</a></li>
+</ul>
+<h3>work/xetal-libraries/libs/Combinatorics/src/</h3>
+<ul>
+<li><a href="work-xetal-libraries-libs-Combinatorics-src-Combinatorics.xtl.html">Combinatorics.xtl</a></li>
+</ul>
+<h3>work/xetal-libraries/libs/Equations/src/</h3>
+<ul>
+<li><a href="work-xetal-libraries-libs-Equations-src-Equations.xtl.html">Equations.xtl</a></li>
+<li><a href="work-xetal-libraries-libs-Equations-src-Equations.xtlm.html">Equations.xtlm</a></li>
+</ul>
+<h3>work/xetal-libraries/libs/Format/src/</h3>
+<ul>
+<li><a href="work-xetal-libraries-libs-Format-src-Format.xtl.html">Format.xtl</a></li>
+</ul>
+<h3>work/xetal-libraries/libs/Lists/src/</h3>
+<ul>
+<li><a href="work-xetal-libraries-libs-Lists-src-Lists.xtl.html">Lists.xtl</a></li>
+</ul>
+<h3>work/xetal-libraries/libs/Matrix/src/</h3>
+<ul>
+<li><a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html">Matrix.xtl</a></li>
+</ul>
+<h3>work/xetal-libraries/libs/Plot/src/</h3>
+<ul>
+<li><a href="work-xetal-libraries-libs-Plot-src-Plot.xtl.html">Plot.xtl</a></li>
+</ul>
+<h3>work/xetal-libraries/libs/Strings/src/</h3>
+<ul>
+<li><a href="work-xetal-libraries-libs-Strings-src-Strings.xtl.html">Strings.xtl</a></li>
+</ul>
+<h3>work/xetal-ml/libs/Activations/src/</h3>
+<ul>
+<li><a href="work-xetal-ml-libs-Activations-src-Activations.xtl.html">Activations.xtl</a></li>
+</ul>
+<h3>work/xetal-ml/libs/Flow/src/</h3>
+<ul>
+<li><a href="work-xetal-ml-libs-Flow-src-Flow.xtlm.html">Flow.xtlm</a></li>
+</ul>
+<h3>work/xetal-ml/libs/HC/src/</h3>
+<ul>
+<li><a href="work-xetal-ml-libs-HC-src-HC.xtl.html">HC.xtl</a></li>
+</ul>
+<h3>work/xetal-ml/libs/LoRA/src/</h3>
+<ul>
+<li><a href="work-xetal-ml-libs-LoRA-src-LoRA.xtl.html">LoRA.xtl</a></li>
+<li><a href="work-xetal-ml-libs-LoRA-src-LoRA.xtlm.html">LoRA.xtlm</a></li>
+</ul>
+<h3>work/xetal-ml/libs/NN/src/</h3>
+<ul>
+<li><a href="work-xetal-ml-libs-NN-src-NN.xtl.html">NN.xtl</a></li>
+</ul>
+<h3>work/xetal-ml/libs/Optim/src/</h3>
+<ul>
+<li><a href="work-xetal-ml-libs-Optim-src-Optim.xtl.html">Optim.xtl</a></li>
+</ul>
+<h3>work/xetal-ml/libs/Quant/src/</h3>
+<ul>
+<li><a href="work-xetal-ml-libs-Quant-src-Quant.xtl.html">Quant.xtl</a></li>
+</ul>
+<ul>
+<li><a href="builtins.html">built-ins</a></li>
+</ul>
+<h2>On this page</h2>
+<ul>
+<li><a href="#section-1">Settings</a></li>
+<li class="item"><a href="#S">S</a></li>
+<li class="item"><a href="#L">L</a></li>
+<li class="item"><a href="#steps">steps</a></li>
+<li class="item"><a href="#lr">lr</a></li>
+<li class="item"><a href="#gate">gate</a></li>
+<li class="item"><a href="#checks">checks</a></li>
+<li class="item"><a href="#d4">d4</a></li>
+<li class="item"><a href="#V">V</a></li>
+<li class="item"><a href="#D">D</a></li>
+<li class="item"><a href="#F">F</a></li>
+<li class="item"><a href="#B">B</a></li>
+<li class="item"><a href="#Xin">Xin</a></li>
+<li class="item"><a href="#Y">Y</a></li>
+<li class="item"><a href="#Pool">Pool</a></li>
+<li><a href="#section-2">The start</a></li>
+<li class="item"><a href="#hw">hw</a></li>
+<li class="item"><a href="#Q">Q</a></li>
+<li class="item"><a href="#P">P</a></li>
+<li class="item"><a href="#SD">SD</a></li>
+<li class="item"><a href="#k1">k1</a></li>
+<li class="item"><a href="#k2">k2</a></li>
+<li class="item"><a href="#kp">kp</a></li>
+<li class="item"><a href="#blocks">blocks</a></li>
+<li class="item"><a href="#phis">phis</a></li>
+<li class="item"><a href="#gates">gates</a></li>
+<li class="item"><a href="#w4">w4</a></li>
+<li class="item"><a href="#biases">biases</a></li>
+<li class="item"><a href="#theta0">theta0</a></li>
+<li class="item"><a href="#N">N</a></li>
+<li><a href="#section-3">The jobs</a></li>
+<li class="item"><a href="#h">h</a></li>
+<li class="item"><a href="#thc">thc</a></li>
+<li class="item"><a href="#ab">ab</a></li>
+<li class="item"><a href="#idx">idx</a></li>
+<li class="item"><a href="#up">up</a></li>
+<li class="item"><a href="#down">down</a></li>
+<li class="item"><a href="#jobs">jobs</a></li>
+<li><a href="#section-4">One training step</a></li>
+<li class="item"><a href="#runs">runs</a></li>
+<li><a href="#section-5">The run</a></li>
+<li class="item"><a href="#record">record</a></li>
+<li class="item"><a href="#alphas">alphas</a></li>
+<li class="item"><a href="#rows">rows</a></li>
+<li class="item"><a href="#_">_</a></li>
+<li><a href="#section-6">Checked</a></li>
+<li class="item"><a href="#g0">g0</a></li>
+<li class="item"><a href="#firsts">firsts</a></li>
+<li class="item"><a href="#written">written</a></li>
+<li class="item"><a href="#central">central</a></li>
+<li class="item"><a href="#c1">c1</a></li>
+<li class="item"><a href="#c2">c2</a></li>
+<li class="item"><a href="#c3">c3</a></li>
+</ul>
+</nav>
+<main>
+<button class="theme" title="Light or dark">theme</button>
+<section id="results"></section>
+<h1><span class="kind">program</span>demos/dynamic-training/dynamic-training.xtl</h1>
+<div class="doc">
+<p>Dynamic training: lesson D4's task and model trained with lesson
+D5's mixing tables, made afresh from each input (the mHC paper, Xie
+and others, arXiv:2512.24880, eq. 7 to 9). The task: each of 16
+tokens, its successor the target. A token is looked up in an
+embedding (16 x 8), copied to S = 4 streams, sent through L layers,
+the streams averaged and scaled to a size of 1 (RMS), and turned
+into 16 scores by an unembedding (8 x 16): softmax and
+cross-entropy. In each layer and for each token, the state X (4 x
+8) makes its own tables: hc:d_ynamic flattens it, scales it to a
+root-mean-square of 1, projects it by phi (32 x 24), multiplies
+each group by its gating factor and adds its bias: H_pre = sigmoid,
+H_post = 2 sigmoid, H_res = Sinkhorn-Knopp of the exponential, 20
+rounds. hc:l_ayer makes the next state, H_res X + H_post' f(H_pre
+X), f the block 8 -&gt; 16 -&gt; 8 with GELU. Every weight is trained
+with Adam: the blocks, phi, the gating factors and the biases of
+every layer, and the embeddings. The gradient runs through
+X_eTaL-ML's HC library (hc:b_ackTop, hc:b_ackBottom,
+hc:d_ynamicBack); the block's own is written out, as in lesson D4;
+all of it is checked against central differences in this program.</p>
+</div>
+<p class="meta"><a href="demos-dynamic-training-dynamic-training.xtl.src.html">source</a> &middot; imports <code><span class="c-error">act:</span></code> <a href="work-xetal-ml-libs-Activations-src-Activations.xtl.html">work/xetal-ml/libs/Activations/src/Activations.xtl</a>; <code><span class="c-error">hc:</span></code> <a href="work-xetal-ml-libs-HC-src-HC.xtl.html">work/xetal-ml/libs/HC/src/HC.xtl</a>; <code><span class="c-error">k:</span></code> <a href="work-xetal-libraries-libs-Check-src-Check.xtl.html">work/xetal-libraries/libs/Check/src/Check.xtl</a> <a href="work-xetal-libraries-libs-Check-src-Check.xtlm.html">work/xetal-libraries/libs/Check/src/Check.xtlm</a>; <code><span class="c-error">mx:</span></code> <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html">work/xetal-libraries/libs/Matrix/src/Matrix.xtl</a>; <code><span class="c-error">nn:</span></code> <a href="work-xetal-ml-libs-NN-src-NN.xtl.html">work/xetal-ml/libs/NN/src/NN.xtl</a>; <code><span class="c-error">op:</span></code> <a href="work-xetal-ml-libs-Optim-src-Optim.xtl.html">work/xetal-ml/libs/Optim/src/Optim.xtl</a>; <code><span class="c-error">p:</span></code> <a href="work-xetal-libraries-libs-Plot-src-Plot.xtl.html">work/xetal-libraries/libs/Plot/src/Plot.xtl</a></p>
+<h2 class="section" id="section-1">Settings</h2>
+<div class="item" id="S">
+<h3><a href="#S">S</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamic-training-dynamic-training.xtl.src.html#L37">line 37</a></div>
+<div class="doc">
+<p>The streams, the depth L, the steps, Adam's rate, the gating
+factors' start (the paper's 0.01), and how many gradient entries to
+check against central differences (0 to 10). The page's run is
+these: 4 layers, 5 steps, 6 entries; the offline runs change L and
+the steps and check none, since the page's run already has.</p>
+</div>
+<pre class="code">S ← <span class="c-number">4</span></pre>
+<div class="uses">Used in: <a href="demos-dynamic-training-dynamic-training.xtl.html#Pool">Pool</a>, <a href="demos-dynamic-training-dynamic-training.xtl.html#Q">Q</a>, <a href="demos-dynamic-training-dynamic-training.xtl.html#P">P</a>, <a href="demos-dynamic-training-dynamic-training.xtl.html#SD">SD</a>, <a href="demos-dynamic-training-dynamic-training.xtl.html#w4">w4</a>, <a href="demos-dynamic-training-dynamic-training.xtl.html#biases">biases</a>, <a href="demos-dynamic-training-dynamic-training.xtl.html#runs">runs</a></div>
+</div>
+<div class="item" id="L">
+<h3><a href="#L">L</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamic-training-dynamic-training.xtl.src.html#L38">line 38</a></div>
+<pre class="code">L ← <span class="c-number">4</span></pre>
+<div class="uses">Used in: <a href="demos-dynamic-training-dynamic-training.xtl.html#k1">k1</a>, <a href="demos-dynamic-training-dynamic-training.xtl.html#kp">kp</a>, <a href="demos-dynamic-training-dynamic-training.xtl.html#blocks">blocks</a>, <a href="demos-dynamic-training-dynamic-training.xtl.html#phis">phis</a>, <a href="demos-dynamic-training-dynamic-training.xtl.html#gates">gates</a>, <a href="demos-dynamic-training-dynamic-training.xtl.html#biases">biases</a>, <a href="demos-dynamic-training-dynamic-training.xtl.html#idx">idx</a>, <a href="demos-dynamic-training-dynamic-training.xtl.html#runs">runs</a></div>
+</div>
+<div class="item" id="steps">
+<h3><a href="#steps">steps</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamic-training-dynamic-training.xtl.src.html#L39">line 39</a></div>
+<pre class="code">steps ← <span class="c-number">5</span></pre>
+<div class="uses">Used in: <a href="demos-dynamic-training-dynamic-training.xtl.html#jobs">jobs</a>, <a href="demos-dynamic-training-dynamic-training.xtl.html#rows">rows</a></div>
+</div>
+<div class="item" id="lr">
+<h3><a href="#lr">lr</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamic-training-dynamic-training.xtl.src.html#L40">line 40</a></div>
+<pre class="code">lr ← <span class="c-number">0.01</span></pre>
+<div class="uses">Used in: <a href="demos-dynamic-training-dynamic-training.xtl.html#jobs">jobs</a></div>
+</div>
+<div class="item" id="gate">
+<h3><a href="#gate">gate</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamic-training-dynamic-training.xtl.src.html#L41">line 41</a></div>
+<pre class="code">gate ← <span class="c-number">0.01</span></pre>
+<div class="uses">Used in: <a href="demos-dynamic-training-dynamic-training.xtl.html#gates">gates</a></div>
+</div>
+<div class="item" id="checks">
+<h3><a href="#checks">checks</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamic-training-dynamic-training.xtl.src.html#L42">line 42</a></div>
+<pre class="code">checks ← <span class="c-number">6</span></pre>
+<div class="uses">Used in: <a href="demos-dynamic-training-dynamic-training.xtl.html#idx">idx</a>, <a href="demos-dynamic-training-dynamic-training.xtl.html#central">central</a></div>
+</div>
+<div class="item" id="d4">
+<h3><a href="#d4">d4</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamic-training-dynamic-training.xtl.src.html#L46">line 46</a></div>
+<div class="doc">
+<p>The biases' start: 0.0 the paper's (H_pre and H_post from biases of
+0, H_res's 2 I - 1), 1.0 lesson D4's (H_pre a quarter for each
+stream, H_post lesson D4's softmax of 1 -1 -1 -1, H_res's the same).</p>
+</div>
+<pre class="code">d4 ← <span class="c-number">0.0</span></pre>
+<div class="uses">Used in: <a href="demos-dynamic-training-dynamic-training.xtl.html#biases">biases</a></div>
+</div>
+<div class="item" id="V">
+<h3><a href="#V">V</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamic-training-dynamic-training.xtl.src.html#L49">line 49</a></div>
+<div class="doc">
+<p>The vocabulary, the width, the block's inner width, the batch (the
+whole vocabulary, once each).</p>
+</div>
+<pre class="code">V ← <span class="c-number">16</span></pre>
+<div class="uses">Used in: <a href="demos-dynamic-training-dynamic-training.xtl.html#Xin">Xin</a>, <a href="demos-dynamic-training-dynamic-training.xtl.html#Y">Y</a>, <a href="demos-dynamic-training-dynamic-training.xtl.html#k2">k2</a>, <a href="demos-dynamic-training-dynamic-training.xtl.html#idx">idx</a>, <a href="demos-dynamic-training-dynamic-training.xtl.html#runs">runs</a>, <a href="demos-dynamic-training-dynamic-training.xtl.src.html#L222">demos/dynamic-training/dynamic-training.xtl:222</a></div>
+</div>
+<div class="item" id="D">
+<h3><a href="#D">D</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamic-training-dynamic-training.xtl.src.html#L50">line 50</a></div>
+<pre class="code">D ← <span class="c-number">8</span></pre>
+<div class="uses">Used in: <a href="demos-dynamic-training-dynamic-training.xtl.html#hw">hw</a>, <a href="demos-dynamic-training-dynamic-training.xtl.html#Q">Q</a>, <a href="demos-dynamic-training-dynamic-training.xtl.html#SD">SD</a>, <a href="demos-dynamic-training-dynamic-training.xtl.html#k2">k2</a>, <a href="demos-dynamic-training-dynamic-training.xtl.html#idx">idx</a>, <a href="demos-dynamic-training-dynamic-training.xtl.html#runs">runs</a>, <a href="demos-dynamic-training-dynamic-training.xtl.src.html#L222">demos/dynamic-training/dynamic-training.xtl:222</a></div>
+</div>
+<div class="item" id="F">
+<h3><a href="#F">F</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamic-training-dynamic-training.xtl.src.html#L51">line 51</a></div>
+<pre class="code">F ← <span class="c-number">16</span></pre>
+<div class="uses">Used in: <a href="demos-dynamic-training-dynamic-training.xtl.html#hw">hw</a>, <a href="demos-dynamic-training-dynamic-training.xtl.html#runs">runs</a></div>
+</div>
+<div class="item" id="B">
+<h3><a href="#B">B</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamic-training-dynamic-training.xtl.src.html#L52">line 52</a></div>
+<pre class="code">B ← <span class="c-number">16</span></pre>
+<div class="uses">Used in: <a href="demos-dynamic-training-dynamic-training.xtl.html#Pool">Pool</a>, <a href="demos-dynamic-training-dynamic-training.xtl.html#runs">runs</a></div>
+</div>
+<div class="item" id="Xin">
+<h3><a href="#Xin">Xin</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamic-training-dynamic-training.xtl.src.html#L53">line 53</a></div>
+<pre class="code">Xin ← <a href="demos-dynamic-training-dynamic-training.xtl.html#V">V</a> <a href="work-xetal-ml-libs-NN-src-NN.xtl.html#l.o_neHot" class="c-libfunc">ⁿⁿo̲neHot</a> <a href="builtins.html#r_ange" class="c-builtin">r̲ange</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#V">V</a></pre>
+<div class="uses">Used in: <a href="demos-dynamic-training-dynamic-training.xtl.html#runs">runs</a></div>
+</div>
+<div class="item" id="Y">
+<h3><a href="#Y">Y</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamic-training-dynamic-training.xtl.src.html#L54">line 54</a></div>
+<pre class="code">Y ← <a href="demos-dynamic-training-dynamic-training.xtl.html#V">V</a> <a href="work-xetal-ml-libs-NN-src-NN.xtl.html#l.o_neHot" class="c-libfunc">ⁿⁿo̲neHot</a> <span class="c-number">1</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-depth0">(</span><a href="builtins.html#r_ange" class="c-builtin">r̲ange</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#V">V</a><span class="c-depth0">)</span> <a href="builtins.html#m_od" class="c-builtin">m̲od</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#V">V</a></pre>
+<div class="uses">Used in: <a href="demos-dynamic-training-dynamic-training.xtl.html#runs">runs</a></div>
+</div>
+<div class="item" id="Pool">
+<h3><a href="#Pool">Pool</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamic-training-dynamic-training.xtl.src.html#L58">line 58</a></div>
+<div class="doc">
+<p>Which token each of the B times S rows of a state belongs to: a
+table that copies a token's row to its S streams (its transpose)
+and adds its S streams up (itself).</p>
+</div>
+<pre class="code">Pool ← <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <span class="c-depth0">(</span><a href="builtins.html#r_ange" class="c-builtin">r̲ange</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#B">B</a><span class="c-depth0">)</span> <span class="c-symbol">'</span><a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#t_able" class="c-builtin">t̲able</a> <span class="c-number">1</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-depth0">(</span><span class="c-depth1">(</span><a href="builtins.html#r_ange" class="c-builtin">r̲ange</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#B">B</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#S">S</a><span class="c-depth1">)</span> <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-number">1</span><span class="c-depth0">)</span> <a href="builtins.html#d_iv" class="c-builtin">d̲iv</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#S">S</a></pre>
+<div class="uses">Used in: <a href="demos-dynamic-training-dynamic-training.xtl.html#runs">runs</a></div>
+</div>
+<h2 class="section" id="section-2">The start</h2>
+<div class="item" id="hw">
+<h3><a href="#hw">hw</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamic-training-dynamic-training.xtl.src.html#L76">line 76</a></div>
+<div class="doc">
+<p>Every weight in one list, theta: for each layer, W1 ((D + 1) x F,
+its bias the last row), W2 ((F + 1) x D), the three gating factors,
+phi (S D x (2 S + S S)), the biases of H_pre (S), of H_post (S) and
+of H_res (S x S); then the embedding E (V x D) and the unembedding
+U (D x V). The blocks and the embeddings as lesson D4's (the same
+ripple), phi from lesson D5's ripple, the gating factors at gate,
+the biases at the start d4 picks. The paper's: 0 for H_pre and
+H_post (a sigmoid of 0 is a half: each stream's weight in the block's
+input a half, its share of the block's output 1) and 2 I - 1 for
+H_res (hc:s_tart, I the identity table). Lesson D4's: the bias whose
+sigmoid is a quarter, ln(1/3), for H_pre, so the block is given the
+streams' average; for H_post the bias b with 2 sigmoid b = w, ln(w /
+(2 - w)), w lesson D4's weights, so they add up to 1; H_res's as the
+paper's.</p>
+</div>
+<pre class="code">hw ← <span class="c-depth0">(</span><span class="c-depth1">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#D">D</a> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">1</span><span class="c-depth1">)</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#F">F</a><span class="c-depth0">)</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-depth0">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#F">F</a> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">1</span><span class="c-depth0">)</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#D">D</a></pre>
+<div class="uses">Used in: <a href="demos-dynamic-training-dynamic-training.xtl.html#P">P</a>, <a href="demos-dynamic-training-dynamic-training.xtl.html#k1">k1</a>, <a href="demos-dynamic-training-dynamic-training.xtl.html#blocks">blocks</a>, <a href="demos-dynamic-training-dynamic-training.xtl.html#ab">ab</a>, <a href="demos-dynamic-training-dynamic-training.xtl.html#idx">idx</a>, <a href="demos-dynamic-training-dynamic-training.xtl.html#runs">runs</a></div>
+</div>
+<div class="item" id="Q">
+<h3><a href="#Q">Q</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamic-training-dynamic-training.xtl.src.html#L77">line 77</a></div>
+<pre class="code">Q ← <span class="c-depth0">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#S">S</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#D">D</a><span class="c-depth0">)</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <span class="c-depth0">(</span><span class="c-number">2</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#S">S</a><span class="c-depth0">)</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#S">S</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#S">S</a></pre>
+<div class="uses">Used in: <a href="demos-dynamic-training-dynamic-training.xtl.html#P">P</a>, <a href="demos-dynamic-training-dynamic-training.xtl.html#kp">kp</a>, <a href="demos-dynamic-training-dynamic-training.xtl.html#phis">phis</a>, <a href="demos-dynamic-training-dynamic-training.xtl.html#ab">ab</a>, <a href="demos-dynamic-training-dynamic-training.xtl.html#runs">runs</a></div>
+</div>
+<div class="item" id="P">
+<h3><a href="#P">P</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamic-training-dynamic-training.xtl.src.html#L78">line 78</a></div>
+<pre class="code">P ← <a href="demos-dynamic-training-dynamic-training.xtl.html#hw">hw</a> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">3</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#Q">Q</a> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-depth0">(</span><span class="c-number">2</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#S">S</a><span class="c-depth0">)</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#S">S</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#S">S</a></pre>
+<div class="uses">Used in: <a href="demos-dynamic-training-dynamic-training.xtl.html#idx">idx</a>, <a href="demos-dynamic-training-dynamic-training.xtl.html#runs">runs</a>, <a href="demos-dynamic-training-dynamic-training.xtl.src.html#L222">demos/dynamic-training/dynamic-training.xtl:222</a></div>
+</div>
+<div class="item" id="SD">
+<h3><a href="#SD">SD</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamic-training-dynamic-training.xtl.src.html#L79">line 79</a></div>
+<pre class="code">SD ← <a href="demos-dynamic-training-dynamic-training.xtl.html#S">S</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#D">D</a></pre>
+<div class="uses">Used in: <a href="demos-dynamic-training-dynamic-training.xtl.html#runs">runs</a></div>
+</div>
+<div class="item" id="k1">
+<h3><a href="#k1">k1</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamic-training-dynamic-training.xtl.src.html#L80">line 80</a></div>
+<pre class="code">k1 ← <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <a href="builtins.html#r_ange" class="c-builtin">r̲ange</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#L">L</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#hw">hw</a></pre>
+<div class="uses">Used in: <a href="demos-dynamic-training-dynamic-training.xtl.html#blocks">blocks</a></div>
+</div>
+<div class="item" id="k2">
+<h3><a href="#k2">k2</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamic-training-dynamic-training.xtl.src.html#L81">line 81</a></div>
+<pre class="code">k2 ← <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <a href="builtins.html#r_ange" class="c-builtin">r̲ange</a> <span class="c-number">2</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#V">V</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#D">D</a></pre>
+<div class="uses">Used in: <a href="demos-dynamic-training-dynamic-training.xtl.html#theta0">theta0</a></div>
+</div>
+<div class="item" id="kp">
+<h3><a href="#kp">kp</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamic-training-dynamic-training.xtl.src.html#L82">line 82</a></div>
+<pre class="code">kp ← <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <a href="builtins.html#r_ange" class="c-builtin">r̲ange</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#L">L</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#Q">Q</a></pre>
+<div class="uses">Used in: <a href="demos-dynamic-training-dynamic-training.xtl.html#phis">phis</a></div>
+</div>
+<div class="item" id="blocks">
+<h3><a href="#blocks">blocks</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamic-training-dynamic-training.xtl.src.html#L83">line 83</a></div>
+<pre class="code">blocks ← <span class="c-depth0">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#L">L</a> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#hw">hw</a><span class="c-depth0">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">0.3</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="builtins.html#s_in" class="c-builtin">s̲in</a> <span class="c-number">0.37</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#k1">k1</a> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">0.01</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#k1">k1</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#k1">k1</a></pre>
+<div class="uses">Used in: <a href="demos-dynamic-training-dynamic-training.xtl.html#theta0">theta0</a></div>
+</div>
+<div class="item" id="phis">
+<h3><a href="#phis">phis</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamic-training-dynamic-training.xtl.src.html#L84">line 84</a></div>
+<pre class="code">phis ← <span class="c-depth0">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#L">L</a> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#Q">Q</a><span class="c-depth0">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">0.5</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="builtins.html#s_in" class="c-builtin">s̲in</a> <span class="c-number">0.53</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#kp">kp</a> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">0.007</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#kp">kp</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#kp">kp</a></pre>
+<div class="uses">Used in: <a href="demos-dynamic-training-dynamic-training.xtl.html#theta0">theta0</a></div>
+</div>
+<div class="item" id="gates">
+<h3><a href="#gates">gates</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamic-training-dynamic-training.xtl.src.html#L85">line 85</a></div>
+<pre class="code">gates ← <span class="c-depth0">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#L">L</a> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-number">3</span><span class="c-depth0">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#gate">gate</a></pre>
+<div class="uses">Used in: <a href="demos-dynamic-training-dynamic-training.xtl.html#theta0">theta0</a></div>
+</div>
+<div class="item" id="w4">
+<h3><a href="#w4">w4</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamic-training-dynamic-training.xtl.src.html#L86">line 86</a></div>
+<pre class="code">w4 ← <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> <a href="work-xetal-ml-libs-NN-src-NN.xtl.html#l.s_oftmax" class="c-libfunc">ⁿⁿs̲oftmax</a> <span class="c-depth0">(</span><span class="c-number">1</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#S">S</a><span class="c-depth0">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#S">S</a> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> <a href="work-xetal-ml-libs-HC-src-HC.xtl.html#l.s_tart" class="c-libfunc">ʰᶜs̲tart</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#S">S</a></pre>
+<div class="uses">Used in: <a href="demos-dynamic-training-dynamic-training.xtl.html#biases">biases</a></div>
+</div>
+<div class="item" id="biases">
+<h3><a href="#biases">biases</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamic-training-dynamic-training.xtl.src.html#L87">line 87</a></div>
+<pre class="code">biases ← <a href="demos-dynamic-training-dynamic-training.xtl.html#L">L</a> <a href="builtins.html#r_eplicate" class="c-builtin">r̲eplicate</a> <span class="c-depth0">(</span><span class="c-number">1</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><span class="c-number">2</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#S">S</a><span class="c-depth1">)</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#S">S</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#S">S</a><span class="c-depth0">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-depth0">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#d4">d4</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <span class="c-depth1">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#S">S</a> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <a href="builtins.html#l_og" class="c-builtin">l̲og</a> <span class="c-number">1.0</span> <a href="builtins.html#-2f" class="c-symbol">÷</a> <span class="c-number">3.0</span><span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#l_og" class="c-builtin">l̲og</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#w4">w4</a> <a href="builtins.html#-2f" class="c-symbol">÷</a> <span class="c-number">2.0</span> <a href="builtins.html#-2d" class="c-symbol">−</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#w4">w4</a><span class="c-depth0">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> <a href="work-xetal-ml-libs-HC-src-HC.xtl.html#l.s_tart" class="c-libfunc">ʰᶜs̲tart</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#S">S</a></pre>
+<div class="uses">Used in: <a href="demos-dynamic-training-dynamic-training.xtl.html#theta0">theta0</a></div>
+</div>
+<div class="item" id="theta0">
+<h3><a href="#theta0">theta0</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamic-training-dynamic-training.xtl.src.html#L88">line 88</a></div>
+<pre class="code">theta0 ← <span class="c-depth0">(</span><a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#blocks">blocks</a> <a href="builtins.html#c_at" class="c-builtin">c̲at₂</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#gates">gates</a> <a href="builtins.html#c_at" class="c-builtin">c̲at₂</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#phis">phis</a> <a href="builtins.html#c_at" class="c-builtin">c̲at₂</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#biases">biases</a><span class="c-depth0">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-number">0.5</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="builtins.html#c_os" class="c-builtin">c̲os</a> <span class="c-number">0.29</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#k2">k2</a> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">0.013</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#k2">k2</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#k2">k2</a></pre>
+<div class="uses">Used in: <a href="demos-dynamic-training-dynamic-training.xtl.html#N">N</a>, <a href="demos-dynamic-training-dynamic-training.xtl.html#thc">thc</a>, <a href="demos-dynamic-training-dynamic-training.xtl.html#jobs">jobs</a></div>
+</div>
+<div class="item" id="N">
+<h3><a href="#N">N</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamic-training-dynamic-training.xtl.src.html#L89">line 89</a></div>
+<pre class="code">N ← <a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#theta0">theta0</a></pre>
+<div class="uses">Used in: <a href="demos-dynamic-training-dynamic-training.xtl.html#thc">thc</a>, <a href="demos-dynamic-training-dynamic-training.xtl.html#up">up</a>, <a href="demos-dynamic-training-dynamic-training.xtl.html#down">down</a>, <a href="demos-dynamic-training-dynamic-training.xtl.src.html#L222">demos/dynamic-training/dynamic-training.xtl:222</a></div>
+</div>
+<h2 class="section" id="section-3">The jobs</h2>
+<div class="item" id="h">
+<h3><a href="#h">h</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamic-training-dynamic-training.xtl.src.html#L98">line 98</a></div>
+<div class="doc">
+<p>A job is a start, a number of steps and a rate. The first job is
+the training run; the others are for the gradient check: at a point
+near the start (theta0 nudged by a ripple, so that no gradient is 0
+by symmetry), one step at rate 0 for the gradient, and one each at
+that point moved by h, up and down, in each entry checked.</p>
+</div>
+<pre class="code">h ← <span class="c-number">0.000001</span></pre>
+<div class="uses">Used in: <a href="demos-dynamic-training-dynamic-training.xtl.html#up">up</a>, <a href="demos-dynamic-training-dynamic-training.xtl.html#down">down</a>, <a href="demos-dynamic-training-dynamic-training.xtl.html#central">central</a></div>
+</div>
+<div class="item" id="thc">
+<h3><a href="#thc">thc</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamic-training-dynamic-training.xtl.src.html#L99">line 99</a></div>
+<pre class="code">thc ← <a href="demos-dynamic-training-dynamic-training.xtl.html#theta0">theta0</a> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">0.05</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="builtins.html#s_in" class="c-builtin">s̲in</a> <span class="c-number">1.3</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <a href="builtins.html#r_ange" class="c-builtin">r̲ange</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#N">N</a></pre>
+<div class="uses">Used in: <a href="demos-dynamic-training-dynamic-training.xtl.html#up">up</a>, <a href="demos-dynamic-training-dynamic-training.xtl.html#down">down</a>, <a href="demos-dynamic-training-dynamic-training.xtl.html#jobs">jobs</a></div>
+</div>
+<div class="item" id="ab">
+<h3><a href="#ab">ab</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamic-training-dynamic-training.xtl.src.html#L108">line 108</a></div>
+<div class="doc">
+<p>The entries: in layer 1, one of the block's first table, the
+gating factor of H_pre and one number of phi; in layer 2, the gating
+factor of H_res and one bias of H_res (in layer 1 their gradients
+are 0: the four streams start identical, and a table whose rows sum
+to 1 leaves identical streams as they are); one of the unembedding;
+then, past the page's six, one of layer 1's second block table and
+its first bias of H_pre, one number of the last layer's phi, and one
+of the embedding.</p>
+</div>
+<pre class="code">ab ← <a href="demos-dynamic-training-dynamic-training.xtl.html#hw">hw</a> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">3</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#Q">Q</a></pre>
+<div class="uses">Used in: <a href="demos-dynamic-training-dynamic-training.xtl.html#idx">idx</a></div>
+</div>
+<div class="item" id="idx">
+<h3><a href="#idx">idx</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamic-training-dynamic-training.xtl.src.html#L109">line 109</a></div>
+<pre class="code">idx ← <a href="demos-dynamic-training-dynamic-training.xtl.html#checks">checks</a> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> <span class="c-depth0">(</span><span class="c-number">3</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#hw">hw</a> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">1</span> <span class="c-number">100</span><span class="c-depth0">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth0">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#P">P</a> <a href="builtins.html#-2b" class="c-symbol">+</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#hw">hw</a> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">3</span><span class="c-depth0">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth0">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#P">P</a> <a href="builtins.html#-2b" class="c-symbol">+</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#ab">ab</a> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">10</span><span class="c-depth0">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth0">(</span><span class="c-depth1">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#P">P</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#L">L</a><span class="c-depth1">)</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-depth1">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#V">V</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#D">D</a><span class="c-depth1">)</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">7</span><span class="c-depth0">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-number">150</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth0">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#ab">ab</a> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">1</span><span class="c-depth0">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth0">(</span><span class="c-depth1">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#P">P</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#L">L</a> <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-number">1</span><span class="c-depth1">)</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#hw">hw</a> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">503</span><span class="c-depth0">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth0">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#P">P</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#L">L</a><span class="c-depth0">)</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">5</span></pre>
+<div class="uses">Used in: <a href="demos-dynamic-training-dynamic-training.xtl.html#up">up</a>, <a href="demos-dynamic-training-dynamic-training.xtl.html#down">down</a>, <a href="demos-dynamic-training-dynamic-training.xtl.html#written">written</a></div>
+</div>
+<div class="item" id="up">
+<h3><a href="#up">up</a> <span class="type">: Box (Float, Int, Float)</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamic-training-dynamic-training.xtl.src.html#L110">line 110</a></div>
+<pre class="code">up ← <span class="c-quote">'</span><span class="c-depth0">{</span> i → <span class="c-depth1">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#thc">thc</a> <a href="builtins.html#-2b" class="c-symbol">+</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#h">h</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <span class="c-depth2">(</span><a href="builtins.html#r_ange" class="c-builtin">r̲ange</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#N">N</a><span class="c-depth2">)</span> <a href="builtins.html#-3d" class="c-symbol">=</a> i, <span class="c-number">1</span>, <span class="c-number">0.0</span><span class="c-depth1">)</span> <span class="c-depth0">}</span> <a href="builtins.html#m_ap" class="c-builtin">m̲ap</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#idx">idx</a></pre>
+<div class="uses">Used in: <a href="demos-dynamic-training-dynamic-training.xtl.html#jobs">jobs</a></div>
+</div>
+<div class="item" id="down">
+<h3><a href="#down">down</a> <span class="type">: Box (Float, Int, Float)</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamic-training-dynamic-training.xtl.src.html#L111">line 111</a></div>
+<pre class="code">down ← <span class="c-quote">'</span><span class="c-depth0">{</span> i → <span class="c-depth1">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#thc">thc</a> <a href="builtins.html#-2d" class="c-symbol">−</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#h">h</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <span class="c-depth2">(</span><a href="builtins.html#r_ange" class="c-builtin">r̲ange</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#N">N</a><span class="c-depth2">)</span> <a href="builtins.html#-3d" class="c-symbol">=</a> i, <span class="c-number">1</span>, <span class="c-number">0.0</span><span class="c-depth1">)</span> <span class="c-depth0">}</span> <a href="builtins.html#m_ap" class="c-builtin">m̲ap</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#idx">idx</a></pre>
+<div class="uses">Used in: <a href="demos-dynamic-training-dynamic-training.xtl.html#jobs">jobs</a></div>
+</div>
+<div class="item" id="jobs">
+<h3><a href="#jobs">jobs</a> <span class="type">: Box (Float, Int, Float)</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamic-training-dynamic-training.xtl.src.html#L112">line 112</a></div>
+<pre class="code">jobs ← <span class="c-depth0">(</span><span class="c-quote">'</span><span class="c-depth1">{</span> i → <span class="c-depth2">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#theta0">theta0</a>, <a href="demos-dynamic-training-dynamic-training.xtl.html#steps">steps</a>, <a href="demos-dynamic-training-dynamic-training.xtl.html#lr">lr</a><span class="c-depth2">)</span> <span class="c-depth1">}</span> <a href="builtins.html#m_ap" class="c-builtin">m̲ap</a> <span class="c-number">1</span><span class="c-depth0">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth0">(</span><span class="c-quote">'</span><span class="c-depth1">{</span> i → <span class="c-depth2">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#thc">thc</a>, <span class="c-number">1</span>, <span class="c-number">0.0</span><span class="c-depth2">)</span> <span class="c-depth1">}</span> <a href="builtins.html#m_ap" class="c-builtin">m̲ap</a> <span class="c-number">1</span><span class="c-depth0">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#up">up</a> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#down">down</a></pre>
+<div class="uses">Used in: <a href="demos-dynamic-training-dynamic-training.xtl.html#runs">runs</a></div>
+</div>
+<h2 class="section" id="section-4">One training step</h2>
+<div class="item" id="runs">
+<h3><a href="#runs">runs</a> <span class="type">: Box (Float, Float, Float)</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamic-training-dynamic-training.xtl.src.html#L125">line 125</a></div>
+<div class="doc">
+<p>Each step: the forward pass layer by layer, token by token, keeping
+the state each layer was given and, for each token, the product of
+its H_res tables (its composite, lesson D3); the loss; the backward
+pass from the top down, each layer's tables and block recomputed
+from the state it was given; Adam (Optim's). The record of a step:
+the loss, the size of the gradient, the largest forward and
+backward gain and the largest proxy over the tokens' composites
+(hc:a_maxGain, hc:g_ainProxy), and 1 if any number of the loss or
+the gradient is not a number (NaN) or infinite, else 0.</p>
+</div>
+<pre class="code">runs ← <span class="c-quote">'</span><span class="c-depth0">{</span> jb → <span class="c-depth1">(</span>th0, n, rate<span class="c-depth1">)</span> ← <a href="builtins.html#d_isclose" class="c-builtin">d̲isclose</a> jb
+  <span class="c-depth1">(</span>thN, _, _, rec, gN<span class="c-depth1">)</span> ← n <span class="c-quote">'</span><span class="c-depth1">{</span> <span class="c-depth2">(</span>th, m1, v1, rec, gp<span class="c-depth2">)</span> →
+    lay ← <span class="c-depth2">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#L">L</a> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#P">P</a><span class="c-depth2">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-depth2">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#L">L</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#P">P</a><span class="c-depth2">)</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> th
+    E ← <span class="c-depth2">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#V">V</a> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#D">D</a><span class="c-depth2">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-depth2">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#V">V</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#D">D</a><span class="c-depth2">)</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> <span class="c-depth2">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#L">L</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#P">P</a><span class="c-depth2">)</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> th
+    U ← <span class="c-depth2">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#D">D</a> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#V">V</a><span class="c-depth2">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-depth2">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#V">V</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#D">D</a><span class="c-depth2">)</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> <span class="c-depth2">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#L">L</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#P">P</a><span class="c-depth2">)</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> th
+    <span class="c-doc">⍝│</span><span class="c-doc"> Forward. The state is B times S rows of D numbers, token by</span>
+    <span class="c-doc">⍝│</span><span class="c-doc"> token: each token's S streams start as its embedding.</span>
+    X0 ← <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> <span class="c-depth2">(</span><a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#Pool">Pool</a><span class="c-depth2">)</span> <span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-symbol">'</span><a href="builtins.html#-2a" class="c-symbol">×</a> <a href="builtins.html#i_nner" class="c-builtin">i̲nner</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#Xin">Xin</a> <span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-symbol">'</span><a href="builtins.html#-2a" class="c-symbol">×</a> <a href="builtins.html#i_nner" class="c-builtin">i̲nner</a> E
+    <span class="c-depth2">(</span>_, XL, Xs, Ps<span class="c-depth2">)</span> ← <a href="demos-dynamic-training-dynamic-training.xtl.html#L">L</a> <span class="c-quote">'</span><span class="c-depth2">{</span> <span class="c-depth3">(</span>l, st, Xs, Ps<span class="c-depth3">)</span> →
+      w ← l <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> lay
+      W1 ← <span class="c-depth3">(</span><span class="c-depth0">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#D">D</a> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">1</span><span class="c-depth0">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#F">F</a><span class="c-depth3">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-depth3">(</span><span class="c-depth0">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#D">D</a> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">1</span><span class="c-depth0">)</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#F">F</a><span class="c-depth3">)</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> w
+      W2 ← <span class="c-depth3">(</span><span class="c-depth0">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#F">F</a> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">1</span><span class="c-depth0">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#D">D</a><span class="c-depth3">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-depth3">(</span><span class="c-depth0">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#F">F</a> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">1</span><span class="c-depth0">)</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#D">D</a><span class="c-depth3">)</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> <span class="c-depth3">(</span><span class="c-depth0">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#D">D</a> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">1</span><span class="c-depth0">)</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#F">F</a><span class="c-depth3">)</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> w
+      q ← <span class="c-depth3">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#hw">hw</a> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">3</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#Q">Q</a><span class="c-depth3">)</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> w
+      th3 ← <span class="c-depth3">(</span><span class="c-number">3</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#hw">hw</a> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> w, <span class="c-depth0">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#SD">SD</a> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><span class="c-number">2</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#S">S</a><span class="c-depth1">)</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#S">S</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#S">S</a><span class="c-depth0">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#Q">Q</a> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> <span class="c-depth0">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#hw">hw</a> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">3</span><span class="c-depth0">)</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> w, <span class="c-depth0">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#S">S</a> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> q, <a href="demos-dynamic-training-dynamic-training.xtl.html#S">S</a> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#S">S</a> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> q, <span class="c-depth1">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#S">S</a> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#S">S</a><span class="c-depth1">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-depth1">(</span><span class="c-number">2</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#S">S</a><span class="c-depth1">)</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> q<span class="c-depth0">)</span><span class="c-depth3">)</span>
+      <span class="c-depth3">(</span>_, st2, Ps2<span class="c-depth3">)</span> ← <a href="demos-dynamic-training-dynamic-training.xtl.html#B">B</a> <span class="c-quote">'</span><span class="c-depth3">{</span> <span class="c-depth0">(</span>b, out, Pn<span class="c-depth0">)</span> →
+        X ← <span class="c-depth0">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#S">S</a> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#D">D</a><span class="c-depth0">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#SD">SD</a> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> <span class="c-depth0">(</span><span class="c-depth1">(</span>b <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-number">1</span><span class="c-depth1">)</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#SD">SD</a><span class="c-depth0">)</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> st
+        <span class="c-depth0">(</span>Hp, Hq, Hr<span class="c-depth0">)</span> ← th3 <a href="work-xetal-ml-libs-HC-src-HC.xtl.html#l.d_ynamic" class="c-libfunc">ʰᶜd̲ynamic</a> X
+        <span class="c-depth0">(</span>X2, _, _<span class="c-depth0">)</span> ← <span class="c-depth0">(</span><span class="c-quote">'</span><span class="c-depth1">{</span> m → <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> <span class="c-depth2">(</span><a href="work-xetal-ml-libs-Activations-src-Activations.xtl.html#l.g_elu" class="c-libfunc">ᵃᶜᵗg̲elu</a> <span class="c-depth3">(</span><span class="c-depth0">(</span><span class="c-number">1</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#D">D</a><span class="c-depth0">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> m<span class="c-depth3">)</span> <a href="work-xetal-ml-libs-NN-src-NN.xtl.html#l.d_ense" class="c-libfunc">ⁿⁿd̲ense</a> W1<span class="c-depth2">)</span> <a href="work-xetal-ml-libs-NN-src-NN.xtl.html#l.d_ense" class="c-libfunc">ⁿⁿd̲ense</a> W2 <span class="c-depth1">}</span>, Hp, Hq, Hr<span class="c-depth0">)</span> <a href="work-xetal-ml-libs-HC-src-HC.xtl.html#l.l_ayer" class="c-libfunc">ʰᶜl̲ayer</a> X
+        <span class="c-depth0">(</span>b <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">1</span>, out <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> X2, Pn <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> Hr <span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-symbol">'</span><a href="builtins.html#-2a" class="c-symbol">×</a> <a href="builtins.html#i_nner" class="c-builtin">i̲nner</a> <span class="c-depth1">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#S">S</a> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#S">S</a><span class="c-depth1">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-depth1">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#S">S</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#S">S</a><span class="c-depth1">)</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> <span class="c-depth1">(</span><span class="c-depth2">(</span>b <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-number">1</span><span class="c-depth2">)</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#S">S</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#S">S</a><span class="c-depth1">)</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> Ps<span class="c-depth0">)</span>
+      <span class="c-depth3">}</span> <a href="builtins.html#p_ower" class="c-builtin">p̲ower</a> <span class="c-depth3">(</span><span class="c-number">1</span>, <span class="c-number">0</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">0.0</span>, <span class="c-number">0</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">0.0</span><span class="c-depth3">)</span>
+      <span class="c-depth3">(</span>l <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">1</span>, st2, Xs <a href="builtins.html#c_at" class="c-builtin">c̲at</a> st, Ps2<span class="c-depth3">)</span>
+    <span class="c-depth2">}</span> <a href="builtins.html#p_ower" class="c-builtin">p̲ower</a> <span class="c-depth2">(</span><span class="c-number">1</span>, X0, <span class="c-number">0</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">0.0</span>, <span class="c-depth3">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#B">B</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#S">S</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#S">S</a><span class="c-depth3">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.i_dentity" class="c-libfunc">ᵐˣi̲dentity</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#S">S</a><span class="c-depth2">)</span>
+    <span class="c-doc">⍝│</span><span class="c-doc"> The head: each token's streams averaged, scaled to size 1,</span>
+    <span class="c-doc">⍝│</span><span class="c-doc"> scored, and the loss.</span>
+    y ← <span class="c-depth2">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#Pool">Pool</a> <span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-symbol">'</span><a href="builtins.html#-2a" class="c-symbol">×</a> <a href="builtins.html#i_nner" class="c-builtin">i̲nner</a> <span class="c-depth3">(</span><span class="c-depth0">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#B">B</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#S">S</a><span class="c-depth0">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#D">D</a><span class="c-depth3">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> XL<span class="c-depth2">)</span> <a href="builtins.html#-2f" class="c-symbol">÷</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#S">S</a>
+    r ← <a href="builtins.html#s_qrt" class="c-builtin">s̲qrt</a> <span class="c-number">0.00000001</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-depth2">(</span><span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/₂</a> y <a href="builtins.html#-2a" class="c-symbol">×</a> y<span class="c-depth2">)</span> <a href="builtins.html#-2f" class="c-symbol">÷</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#D">D</a>
+    yn ← y <a href="builtins.html#-2f" class="c-symbol">÷</a> r <span class="c-symbol">'</span><a href="builtins.html#-2a" class="c-symbol">×</a> <a href="builtins.html#t_able" class="c-builtin">t̲able</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#D">D</a> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">1.0</span>
+    pr ← <a href="work-xetal-ml-libs-NN-src-NN.xtl.html#l.s_oftmax" class="c-libfunc">ⁿⁿs̲oftmax</a> yn <span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-symbol">'</span><a href="builtins.html#-2a" class="c-symbol">×</a> <a href="builtins.html#i_nner" class="c-builtin">i̲nner</a> U
+    loss ← <a href="demos-dynamic-training-dynamic-training.xtl.html#Y">Y</a> <a href="work-xetal-ml-libs-NN-src-NN.xtl.html#l.c_rossEntropy" class="c-libfunc">ⁿⁿc̲rossEntropy</a> pr
+    <span class="c-doc">⍝│</span><span class="c-doc"> Backward through the head: the scores, U, the scaling, the</span>
+    <span class="c-doc">⍝│</span><span class="c-doc"> average (a quarter of the gradient to each stream).</span>
+    dz ← <span class="c-depth2">(</span>pr <a href="builtins.html#-2d" class="c-symbol">−</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#Y">Y</a><span class="c-depth2">)</span> <a href="builtins.html#-2f" class="c-symbol">÷</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#B">B</a>
+    dU ← <span class="c-depth2">(</span><a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> yn<span class="c-depth2">)</span> <span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-symbol">'</span><a href="builtins.html#-2a" class="c-symbol">×</a> <a href="builtins.html#i_nner" class="c-builtin">i̲nner</a> dz
+    dyn ← dz <span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-symbol">'</span><a href="builtins.html#-2a" class="c-symbol">×</a> <a href="builtins.html#i_nner" class="c-builtin">i̲nner</a> <a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> U
+    dy ← <span class="c-depth2">(</span>dyn <a href="builtins.html#-2d" class="c-symbol">−</a> yn <a href="builtins.html#-2a" class="c-symbol">×</a> <span class="c-depth3">(</span><span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/₂</a> dyn <a href="builtins.html#-2a" class="c-symbol">×</a> yn<span class="c-depth3">)</span> <span class="c-symbol">'</span><a href="builtins.html#-2a" class="c-symbol">×</a> <a href="builtins.html#t_able" class="c-builtin">t̲able</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#D">D</a> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">1.0</span> <a href="builtins.html#-2f" class="c-symbol">÷</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#D">D</a><span class="c-depth2">)</span> <a href="builtins.html#-2f" class="c-symbol">÷</a> r <span class="c-symbol">'</span><a href="builtins.html#-2a" class="c-symbol">×</a> <a href="builtins.html#t_able" class="c-builtin">t̲able</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#D">D</a> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">1.0</span>
+    <span class="c-doc">⍝│</span><span class="c-doc"> Backward through the layers, the last first: G is the gradient</span>
+    <span class="c-doc">⍝│</span><span class="c-doc"> of the loss by the state a layer handed on. For each token, the</span>
+    <span class="c-doc">⍝│</span><span class="c-doc"> layer above the block (hc:b_ackTop), the block (written out),</span>
+    <span class="c-doc">⍝│</span><span class="c-doc"> below the block (hc:b_ackBottom), and the tables back to the</span>
+    <span class="c-doc">⍝│</span><span class="c-doc"> gating factors, phi, the biases and the state (hc:d_ynamicBack);</span>
+    <span class="c-doc">⍝│</span><span class="c-doc"> the layer's gradient adds up over the tokens.</span>
+    <span class="c-depth2">(</span>_, G0, gl<span class="c-depth2">)</span> ← <a href="demos-dynamic-training-dynamic-training.xtl.html#L">L</a> <span class="c-quote">'</span><span class="c-depth2">{</span> <span class="c-depth3">(</span>l, G, gl<span class="c-depth3">)</span> →
+      st ← <span class="c-depth3">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#B">B</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#SD">SD</a><span class="c-depth3">)</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> <span class="c-depth3">(</span><span class="c-depth0">(</span>l <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-number">1</span><span class="c-depth0">)</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#B">B</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#SD">SD</a><span class="c-depth3">)</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> Xs
+      w ← l <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> lay
+      W1 ← <span class="c-depth3">(</span><span class="c-depth0">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#D">D</a> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">1</span><span class="c-depth0">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#F">F</a><span class="c-depth3">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-depth3">(</span><span class="c-depth0">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#D">D</a> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">1</span><span class="c-depth0">)</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#F">F</a><span class="c-depth3">)</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> w
+      W2 ← <span class="c-depth3">(</span><span class="c-depth0">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#F">F</a> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">1</span><span class="c-depth0">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#D">D</a><span class="c-depth3">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-depth3">(</span><span class="c-depth0">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#F">F</a> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">1</span><span class="c-depth0">)</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#D">D</a><span class="c-depth3">)</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> <span class="c-depth3">(</span><span class="c-depth0">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#D">D</a> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">1</span><span class="c-depth0">)</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#F">F</a><span class="c-depth3">)</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> w
+      q ← <span class="c-depth3">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#hw">hw</a> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">3</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#Q">Q</a><span class="c-depth3">)</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> w
+      th3 ← <span class="c-depth3">(</span><span class="c-number">3</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#hw">hw</a> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> w, <span class="c-depth0">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#SD">SD</a> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><span class="c-number">2</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#S">S</a><span class="c-depth1">)</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#S">S</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#S">S</a><span class="c-depth0">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#Q">Q</a> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> <span class="c-depth0">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#hw">hw</a> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">3</span><span class="c-depth0">)</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> w, <span class="c-depth0">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#S">S</a> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> q, <a href="demos-dynamic-training-dynamic-training.xtl.html#S">S</a> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#S">S</a> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> q, <span class="c-depth1">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#S">S</a> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#S">S</a><span class="c-depth1">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-depth1">(</span><span class="c-number">2</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#S">S</a><span class="c-depth1">)</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> q<span class="c-depth0">)</span><span class="c-depth3">)</span>
+      <span class="c-depth3">(</span>_, gw, dst<span class="c-depth3">)</span> ← <a href="demos-dynamic-training-dynamic-training.xtl.html#B">B</a> <span class="c-quote">'</span><span class="c-depth3">{</span> <span class="c-depth0">(</span>b, gw, dst<span class="c-depth0">)</span> →
+        X ← <span class="c-depth0">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#S">S</a> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#D">D</a><span class="c-depth0">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#SD">SD</a> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> <span class="c-depth0">(</span><span class="c-depth1">(</span>b <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-number">1</span><span class="c-depth1">)</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#SD">SD</a><span class="c-depth0">)</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> st
+        <span class="c-depth0">(</span>Hp, Hq, Hr<span class="c-depth0">)</span> ← th3 <a href="work-xetal-ml-libs-HC-src-HC.xtl.html#l.d_ynamic" class="c-libfunc">ʰᶜd̲ynamic</a> X
+        <span class="c-depth0">(</span>_, m, f<span class="c-depth0">)</span> ← <span class="c-depth0">(</span><span class="c-quote">'</span><span class="c-depth1">{</span> u → <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> <span class="c-depth2">(</span><a href="work-xetal-ml-libs-Activations-src-Activations.xtl.html#l.g_elu" class="c-libfunc">ᵃᶜᵗg̲elu</a> <span class="c-depth3">(</span><span class="c-depth0">(</span><span class="c-number">1</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#D">D</a><span class="c-depth0">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> u<span class="c-depth3">)</span> <a href="work-xetal-ml-libs-NN-src-NN.xtl.html#l.d_ense" class="c-libfunc">ⁿⁿd̲ense</a> W1<span class="c-depth2">)</span> <a href="work-xetal-ml-libs-NN-src-NN.xtl.html#l.d_ense" class="c-libfunc">ⁿⁿd̲ense</a> W2 <span class="c-depth1">}</span>, Hp, Hq, Hr<span class="c-depth0">)</span> <a href="work-xetal-ml-libs-HC-src-HC.xtl.html#l.l_ayer" class="c-libfunc">ʰᶜl̲ayer</a> X
+        <span class="c-depth0">(</span>dXres, df, dHres, dHpost<span class="c-depth0">)</span> ← <span class="c-depth0">(</span>Hq, Hr<span class="c-depth0">)</span> <a href="work-xetal-ml-libs-HC-src-HC.xtl.html#l.b_ackTop" class="c-libfunc">ʰᶜb̲ackTop</a> <span class="c-depth0">(</span>X, f, <span class="c-depth1">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#S">S</a> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#D">D</a><span class="c-depth1">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#SD">SD</a> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> <span class="c-depth1">(</span><span class="c-depth2">(</span>b <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-number">1</span><span class="c-depth2">)</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#SD">SD</a><span class="c-depth1">)</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> G<span class="c-depth0">)</span>
+        <span class="c-doc">⍝│</span><span class="c-doc"> The block: f = hh W2 + b2, hh = GELU(z), z = m W1 + b1.</span>
+        m1 ← <span class="c-depth0">(</span><span class="c-number">1</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#D">D</a><span class="c-depth0">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> m
+        z ← m1 <a href="work-xetal-ml-libs-NN-src-NN.xtl.html#l.d_ense" class="c-libfunc">ⁿⁿd̲ense</a> W1
+        hh ← <a href="work-xetal-ml-libs-Activations-src-Activations.xtl.html#l.g_elu" class="c-libfunc">ᵃᶜᵗg̲elu</a> z
+        df1 ← <span class="c-depth0">(</span><span class="c-number">1</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#D">D</a><span class="c-depth0">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> df
+        dW2 ← <span class="c-depth0">(</span><span class="c-depth1">(</span><a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> hh<span class="c-depth1">)</span> <span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-symbol">'</span><a href="builtins.html#-2a" class="c-symbol">×</a> <a href="builtins.html#i_nner" class="c-builtin">i̲nner</a> df1<span class="c-depth0">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> df1
+        dzz ← <span class="c-depth0">(</span>df1 <span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-symbol">'</span><a href="builtins.html#-2a" class="c-symbol">×</a> <a href="builtins.html#i_nner" class="c-builtin">i̲nner</a> <a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> <span class="c-depth1">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#F">F</a> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#D">D</a><span class="c-depth1">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-depth1">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#F">F</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#D">D</a><span class="c-depth1">)</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> W2<span class="c-depth0">)</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="work-xetal-ml-libs-Activations-src-Activations.xtl.html#l.d_gelu" class="c-libfunc">ᵃᶜᵗd̲gelu</a> z
+        dW1 ← <span class="c-depth0">(</span><span class="c-depth1">(</span><a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> m1<span class="c-depth1">)</span> <span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-symbol">'</span><a href="builtins.html#-2a" class="c-symbol">×</a> <a href="builtins.html#i_nner" class="c-builtin">i̲nner</a> dzz<span class="c-depth0">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> dzz
+        dm ← <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> dzz <span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-symbol">'</span><a href="builtins.html#-2a" class="c-symbol">×</a> <a href="builtins.html#i_nner" class="c-builtin">i̲nner</a> <a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> <span class="c-depth0">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#D">D</a> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#F">F</a><span class="c-depth0">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-depth0">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#D">D</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#F">F</a><span class="c-depth0">)</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> W1
+        <span class="c-depth0">(</span>dXpre, dHpre<span class="c-depth0">)</span> ← Hp <a href="work-xetal-ml-libs-HC-src-HC.xtl.html#l.b_ackBottom" class="c-libfunc">ʰᶜb̲ackBottom</a> <span class="c-depth0">(</span>X, dm<span class="c-depth0">)</span>
+        <span class="c-depth0">(</span>da, dphi, <span class="c-depth1">(</span>dbp, dbq, dbr<span class="c-depth1">)</span>, dXt<span class="c-depth0">)</span> ← th3 <a href="work-xetal-ml-libs-HC-src-HC.xtl.html#l.d_ynamicBack" class="c-libfunc">ʰᶜd̲ynamicBack</a> <span class="c-depth0">(</span>X, dHpre, dHpost, dHres<span class="c-depth0">)</span>
+        <span class="c-depth0">(</span>b <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">1</span>, gw <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-depth1">(</span><a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> dW1<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> dW2<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> da <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> dphi<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> dbp <a href="builtins.html#c_at" class="c-builtin">c̲at</a> dbq <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> dbr, dst <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> dXres <a href="builtins.html#-2b" class="c-symbol">+</a> dXpre <a href="builtins.html#-2b" class="c-symbol">+</a> dXt<span class="c-depth0">)</span>
+      <span class="c-depth3">}</span> <a href="builtins.html#p_ower" class="c-builtin">p̲ower</a> <span class="c-depth3">(</span><span class="c-number">1</span>, <a href="demos-dynamic-training-dynamic-training.xtl.html#P">P</a> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">0.0</span>, <span class="c-number">0</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">0.0</span><span class="c-depth3">)</span>
+      <span class="c-depth3">(</span>l <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-number">1</span>, dst, gw <a href="builtins.html#c_at" class="c-builtin">c̲at</a> gl<span class="c-depth3">)</span>
+    <span class="c-depth2">}</span> <a href="builtins.html#p_ower" class="c-builtin">p̲ower</a> <span class="c-depth2">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#L">L</a>, <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> <span class="c-depth3">(</span><span class="c-depth0">(</span><a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#Pool">Pool</a><span class="c-depth0">)</span> <span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-symbol">'</span><a href="builtins.html#-2a" class="c-symbol">×</a> <a href="builtins.html#i_nner" class="c-builtin">i̲nner</a> dy<span class="c-depth3">)</span> <a href="builtins.html#-2f" class="c-symbol">÷</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#S">S</a>, <span class="c-number">0</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">0.0</span><span class="c-depth2">)</span>
+    <span class="c-doc">⍝│</span><span class="c-doc"> The embedding: every stream started as it.</span>
+    dE ← <span class="c-depth2">(</span><a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#Xin">Xin</a><span class="c-depth2">)</span> <span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-symbol">'</span><a href="builtins.html#-2a" class="c-symbol">×</a> <a href="builtins.html#i_nner" class="c-builtin">i̲nner</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#Pool">Pool</a> <span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-symbol">'</span><a href="builtins.html#-2a" class="c-symbol">×</a> <a href="builtins.html#i_nner" class="c-builtin">i̲nner</a> <span class="c-depth2">(</span><span class="c-depth3">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#B">B</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#S">S</a><span class="c-depth3">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#D">D</a><span class="c-depth2">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> G0
+    g ← gl <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth2">(</span><a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> dE<span class="c-depth2">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> dU
+    <span class="c-doc">⍝│</span><span class="c-doc"> The gains of each token's composite, the largest over the tokens.</span>
+    <span class="c-depth2">(</span>_, fw, bw, px<span class="c-depth2">)</span> ← <a href="demos-dynamic-training-dynamic-training.xtl.html#B">B</a> <span class="c-quote">'</span><span class="c-depth2">{</span> <span class="c-depth3">(</span>b, fw, bw, px<span class="c-depth3">)</span> →
+      Hb ← <span class="c-number">1</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <a href="builtins.html#e_nclose" class="c-builtin">e̲nclose</a> <span class="c-depth3">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#S">S</a> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#S">S</a><span class="c-depth3">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-depth3">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#S">S</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#S">S</a><span class="c-depth3">)</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> <span class="c-depth3">(</span><span class="c-depth0">(</span>b <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-number">1</span><span class="c-depth0">)</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#S">S</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#S">S</a><span class="c-depth3">)</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> Ps
+      <span class="c-depth3">(</span>gf, gb<span class="c-depth3">)</span> ← <a href="work-xetal-ml-libs-HC-src-HC.xtl.html#l.a_maxGain" class="c-libfunc">ʰᶜa̲maxGain</a> Hb
+      <span class="c-depth3">(</span>b <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">1</span>, fw <a href="builtins.html#m_ax" class="c-builtin">m̲ax</a> gf, bw <a href="builtins.html#m_ax" class="c-builtin">m̲ax</a> gb, px <a href="builtins.html#m_ax" class="c-builtin">m̲ax</a> <a href="work-xetal-ml-libs-HC-src-HC.xtl.html#l.g_ainProxy" class="c-libfunc">ʰᶜg̲ainProxy</a> Hb<span class="c-depth3">)</span>
+    <span class="c-depth2">}</span> <a href="builtins.html#p_ower" class="c-builtin">p̲ower</a> <span class="c-depth2">(</span><span class="c-number">1</span>, <span class="c-number">0.0</span>, <span class="c-number">0.0</span>, <span class="c-number">-100.0</span><span class="c-depth2">)</span>
+    <span class="c-doc">⍝│</span><span class="c-doc"> Adam's step, and the record.</span>
+    <span class="c-depth2">(</span>th2, m2, v2<span class="c-depth2">)</span> ← <span class="c-depth2">(</span>rate, <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <span class="c-number">1</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-depth3">(</span><a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> rec<span class="c-depth3">)</span> <a href="builtins.html#d_iv" class="c-builtin">d̲iv</a> <span class="c-number">6</span><span class="c-depth2">)</span> <a href="work-xetal-ml-libs-Optim-src-Optim.xtl.html#l.a_dam" class="c-libfunc">ᵒᵖa̲dam</a> <span class="c-depth2">(</span>th, m1, v1, g<span class="c-depth2">)</span>
+    bad ← <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <span class="c-number">0</span> <a href="builtins.html#-3c" class="c-symbol">&lt;</a> <span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <span class="c-depth2">(</span>g <a href="builtins.html#c_at" class="c-builtin">c̲at</a> loss<span class="c-depth2">)</span> <a href="builtins.html#-21-3d" class="c-symbol">≠</a> g <a href="builtins.html#c_at" class="c-builtin">c̲at</a> loss
+    <span class="c-depth2">(</span>th2, m2, v2, rec <a href="builtins.html#c_at" class="c-builtin">c̲at</a> loss <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth3">(</span><a href="builtins.html#s_qrt" class="c-builtin">s̲qrt</a> <span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> g <a href="builtins.html#-2a" class="c-symbol">×</a> g<span class="c-depth3">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> fw <a href="builtins.html#c_at" class="c-builtin">c̲at</a> bw <a href="builtins.html#c_at" class="c-builtin">c̲at</a> px <a href="builtins.html#c_at" class="c-builtin">c̲at</a> bad, g<span class="c-depth2">)</span>
+  <span class="c-depth1">}</span> <a href="builtins.html#p_ower" class="c-builtin">p̲ower</a> <span class="c-depth1">(</span>th0, <span class="c-number">0.0</span> <a href="builtins.html#-2a" class="c-symbol">×</a> th0, <span class="c-number">0.0</span> <a href="builtins.html#-2a" class="c-symbol">×</a> th0, <span class="c-number">0</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">0.0</span>, <span class="c-number">0.0</span> <a href="builtins.html#-2a" class="c-symbol">×</a> th0<span class="c-depth1">)</span>
+  <span class="c-doc">⍝│</span><span class="c-doc"> The gating factors as trained, a layer a row.</span>
+  <span class="c-depth1">(</span>rec, gN, <a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> <span class="c-number">3</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#hw">hw</a> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> <a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> <span class="c-depth2">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#L">L</a> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#P">P</a><span class="c-depth2">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-depth2">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#L">L</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#P">P</a><span class="c-depth2">)</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> thN<span class="c-depth1">)</span> <span class="c-depth0">}</span> <a href="builtins.html#m_ap" class="c-builtin">m̲ap</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#jobs">jobs</a></pre>
+<div class="uses">Used in: <a href="demos-dynamic-training-dynamic-training.xtl.html#record">record</a>, <a href="demos-dynamic-training-dynamic-training.xtl.html#g0">g0</a>, <a href="demos-dynamic-training-dynamic-training.xtl.html#firsts">firsts</a></div>
+</div>
+<h2 class="section" id="section-5">The run</h2>
+<div class="item" id="record">
+<h3><a href="#record">record</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamic-training-dynamic-training.xtl.src.html#L218">line 218</a></div>
+<div class="doc">
+<p>The training run's record, a row a step: loss, gradient size,
+forward gain, backward gain, proxy, NaN or infinite; then the
+gating factors as trained (alpha_pre, alpha_post, alpha_res, a
+layer a row); the numbers trained: per layer, in the embeddings,
+in all. Then its loss and gradient size as one chart, in powers of
+ten.</p>
+</div>
+<pre class="code"><span class="c-depth0">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#record">record</a>, _, <a href="demos-dynamic-training-dynamic-training.xtl.html#alphas">alphas</a><span class="c-depth0">)</span> ← <a href="builtins.html#d_isclose" class="c-builtin">d̲isclose</a> <span class="c-number">1</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#runs">runs</a></pre>
+<div class="uses">Used in: <a href="demos-dynamic-training-dynamic-training.xtl.html#record">record</a>, <a href="demos-dynamic-training-dynamic-training.xtl.html#rows">rows</a></div>
+</div>
+<div class="item" id="alphas">
+<h3><a href="#alphas">alphas</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamic-training-dynamic-training.xtl.src.html#L218">line 218</a></div>
+<div class="doc">
+<p>The training run's record, a row a step: loss, gradient size,
+forward gain, backward gain, proxy, NaN or infinite; then the
+gating factors as trained (alpha_pre, alpha_post, alpha_res, a
+layer a row); the numbers trained: per layer, in the embeddings,
+in all. Then its loss and gradient size as one chart, in powers of
+ten.</p>
+</div>
+<pre class="code"><span class="c-depth0">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#record">record</a>, _, <a href="demos-dynamic-training-dynamic-training.xtl.html#alphas">alphas</a><span class="c-depth0">)</span> ← <a href="builtins.html#d_isclose" class="c-builtin">d̲isclose</a> <span class="c-number">1</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#runs">runs</a></pre>
+<div class="uses">Used in: <a href="demos-dynamic-training-dynamic-training.xtl.html#record">record</a>, <a href="demos-dynamic-training-dynamic-training.xtl.src.html#L221">demos/dynamic-training/dynamic-training.xtl:221</a></div>
+</div>
+<div class="item" id="rows">
+<h3><a href="#rows">rows</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamic-training-dynamic-training.xtl.src.html#L219">line 219</a></div>
+<pre class="code">rows ← <span class="c-depth0">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#steps">steps</a> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-number">6</span><span class="c-depth0">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#record">record</a></pre>
+<div class="uses">Used in: <a href="demos-dynamic-training-dynamic-training.xtl.src.html#L220">demos/dynamic-training/dynamic-training.xtl:220</a>, <a href="demos-dynamic-training-dynamic-training.xtl.html#_">_</a>, <a href="demos-dynamic-training-dynamic-training.xtl.html#c2">c2</a>, <a href="demos-dynamic-training-dynamic-training.xtl.html#c3">c3</a></div>
+</div>
+<div class="item" id="_">
+<h3><a href="#_">_</a> <span class="type">: Char</span></h3>
+<div class="meta">function &middot; <a href="demos-dynamic-training-dynamic-training.xtl.src.html#L223">line 223</a></div>
+<pre class="code">_ ← <span class="c-depth0">(</span><span class="c-string">&quot;Loss and gradient size, each step&quot;</span> <span class="c-string">&quot;step&quot;</span> <span class="c-string">&quot;log10&quot;</span> <span class="c-string">&quot;loss&quot;</span> <span class="c-string">&quot;gradient size&quot;</span><span class="c-depth0">)</span> <a href="work-xetal-libraries-libs-Plot-src-Plot.xtl.html#l.c_hart-21" class="c-libfunc">ᵖc̲hart!</a> <span class="c-quote">'</span><span class="c-depth0">{</span> k → <span class="c-depth1">(</span><a href="builtins.html#l_og" class="c-builtin">l̲og</a> k <a href="builtins.html#s_elect" class="c-builtin">s̲elect₂</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#rows">rows</a><span class="c-depth1">)</span> <a href="builtins.html#-2f" class="c-symbol">÷</a> <a href="builtins.html#l_og" class="c-builtin">l̲og</a> <span class="c-number">10.0</span> <span class="c-depth0">}</span> <a href="builtins.html#m_ap" class="c-builtin">m̲ap</a> <span class="c-number">1</span> <span class="c-number">2</span></pre>
+</div>
+<h2 class="section" id="section-6">Checked</h2>
+<div class="item" id="g0">
+<h3><a href="#g0">g0</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamic-training-dynamic-training.xtl.src.html#L232">line 232</a></div>
+<div class="doc">
+<p>The gradient against central differences: for each entry checked,
+(loss(up) - loss(down)) / 2h beside the gradient's entry. Then the
+checks: within a thousandth of the larger of the two (or 1e-8); no
+NaN; every token's composite within a hundred-thousandth of 1 in
+both gains at every step.</p>
+</div>
+<pre class="code"><span class="c-depth0">(</span>_, <a href="demos-dynamic-training-dynamic-training.xtl.html#g0">g0</a>, _<span class="c-depth0">)</span> ← <a href="builtins.html#d_isclose" class="c-builtin">d̲isclose</a> <span class="c-number">2</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#runs">runs</a></pre>
+<div class="uses">Used in: <a href="demos-dynamic-training-dynamic-training.xtl.html#g0">g0</a>, <a href="demos-dynamic-training-dynamic-training.xtl.html#written">written</a></div>
+</div>
+<div class="item" id="firsts">
+<h3><a href="#firsts">firsts</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamic-training-dynamic-training.xtl.src.html#L233">line 233</a></div>
+<pre class="code"><span class="c-depth0">(</span>_, <a href="demos-dynamic-training-dynamic-training.xtl.html#firsts">firsts</a><span class="c-depth0">)</span> ← <span class="c-depth0">(</span><a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#runs">runs</a><span class="c-depth0">)</span> <span class="c-quote">'</span><span class="c-depth0">{</span> <span class="c-depth1">(</span>k, ls<span class="c-depth1">)</span> → <span class="c-depth1">(</span>rk, _, _<span class="c-depth1">)</span> ← <a href="builtins.html#d_isclose" class="c-builtin">d̲isclose</a> k <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#runs">runs</a>◆ <span class="c-depth1">(</span>k <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">1</span>, ls <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-number">1</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> rk<span class="c-depth1">)</span> <span class="c-depth0">}</span> <a href="builtins.html#p_ower" class="c-builtin">p̲ower</a> <span class="c-depth0">(</span><span class="c-number">1</span>, <span class="c-number">0</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">0.0</span><span class="c-depth0">)</span></pre>
+<div class="uses">Used in: <a href="demos-dynamic-training-dynamic-training.xtl.html#firsts">firsts</a>, <a href="demos-dynamic-training-dynamic-training.xtl.html#central">central</a></div>
+</div>
+<div class="item" id="written">
+<h3><a href="#written">written</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamic-training-dynamic-training.xtl.src.html#L234">line 234</a></div>
+<pre class="code">written ← <a href="demos-dynamic-training-dynamic-training.xtl.html#idx">idx</a> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#g0">g0</a></pre>
+<div class="uses">Used in: <a href="demos-dynamic-training-dynamic-training.xtl.src.html#L236">demos/dynamic-training/dynamic-training.xtl:236</a>, <a href="demos-dynamic-training-dynamic-training.xtl.html#c1">c1</a></div>
+</div>
+<div class="item" id="central">
+<h3><a href="#central">central</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamic-training-dynamic-training.xtl.src.html#L235">line 235</a></div>
+<pre class="code">central ← <span class="c-depth0">(</span><span class="c-depth1">(</span><a href="demos-dynamic-training-dynamic-training.xtl.html#checks">checks</a> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> <span class="c-number">2</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#firsts">firsts</a><span class="c-depth1">)</span> <a href="builtins.html#-2d" class="c-symbol">−</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#checks">checks</a> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> <span class="c-depth1">(</span><span class="c-number">2</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#checks">checks</a><span class="c-depth1">)</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#firsts">firsts</a><span class="c-depth0">)</span> <a href="builtins.html#-2f" class="c-symbol">÷</a> <span class="c-number">2.0</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#h">h</a></pre>
+<div class="uses">Used in: <a href="demos-dynamic-training-dynamic-training.xtl.src.html#L237">demos/dynamic-training/dynamic-training.xtl:237</a>, <a href="demos-dynamic-training-dynamic-training.xtl.html#c1">c1</a></div>
+</div>
+<div class="item" id="c1">
+<h3><a href="#c1">c1</a> <span class="type">: Char</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamic-training-dynamic-training.xtl.src.html#L238">line 238</a></div>
+<pre class="code">c1 ← <span class="c-string">&quot;the gradient through the HC library agrees with central differences&quot;</span> <a href="work-xetal-libraries-libs-Check-src-Check.xtl.html#l.t_est" class="c-libfunc">ᵏt̲est</a> <a href="work-xetal-libraries-libs-Check-src-Check.xtl.html#l.t_rue" class="c-libfunc">ᵏt̲rue</a> <span class="c-depth0">(</span><a href="builtins.html#a_bs" class="c-builtin">a̲bs</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#written">written</a> <a href="builtins.html#-2d" class="c-symbol">−</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#central">central</a><span class="c-depth0">)</span> <a href="builtins.html#-3c-3d" class="c-symbol">≤</a> <span class="c-number">0.00000001</span> <a href="builtins.html#m_ax" class="c-builtin">m̲ax</a> <span class="c-number">0.001</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="builtins.html#a_bs" class="c-builtin">a̲bs</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#central">central</a></pre>
+<div class="uses">Used in: <a href="demos-dynamic-training-dynamic-training.xtl.src.html#L241">demos/dynamic-training/dynamic-training.xtl:241</a></div>
+</div>
+<div class="item" id="c2">
+<h3><a href="#c2">c2</a> <span class="type">: Char</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamic-training-dynamic-training.xtl.src.html#L239">line 239</a></div>
+<pre class="code">c2 ← <span class="c-string">&quot;no step's loss or gradient was NaN or infinite&quot;</span> <a href="work-xetal-libraries-libs-Check-src-Check.xtl.html#l.t_est" class="c-libfunc">ᵏt̲est</a> <a href="work-xetal-libraries-libs-Check-src-Check.xtl.html#l.t_rue" class="c-libfunc">ᵏt̲rue</a> <span class="c-number">0.0</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <span class="c-number">6</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect₂</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#rows">rows</a></pre>
+<div class="uses">Used in: <a href="demos-dynamic-training-dynamic-training.xtl.src.html#L241">demos/dynamic-training/dynamic-training.xtl:241</a></div>
+</div>
+<div class="item" id="c3">
+<h3><a href="#c3">c3</a> <span class="type">: Char</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamic-training-dynamic-training.xtl.src.html#L240">line 240</a></div>
+<pre class="code">c3 ← <span class="c-string">&quot;every token's composite H_res kept both gains within a hundred-thousandth of 1&quot;</span> <a href="work-xetal-libraries-libs-Check-src-Check.xtl.html#l.t_est" class="c-libfunc">ᵏt̲est</a> <a href="work-xetal-libraries-libs-Check-src-Check.xtl.html#l.t_rue" class="c-libfunc">ᵏt̲rue</a> <span class="c-number">0.00001</span> <a href="builtins.html#-3e" class="c-symbol">&gt;</a> <span class="c-builtin">'</span><a href="builtins.html#m_ax" class="c-builtin">m̲ax</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <a href="builtins.html#a_bs" class="c-builtin">a̲bs</a> <span class="c-number">1.0</span> <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-depth0">(</span><span class="c-number">3</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect₂</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#rows">rows</a><span class="c-depth0">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-number">4</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect₂</a> <a href="demos-dynamic-training-dynamic-training.xtl.html#rows">rows</a></pre>
+<div class="uses">Used in: <a href="demos-dynamic-training-dynamic-training.xtl.src.html#L241">demos/dynamic-training/dynamic-training.xtl:241</a></div>
+</div>
+</main>
+</body>
+</html>
