@@ -1,0 +1,13 @@
+# One demo's description: read by scripts/demos.py for the tests, the
+# README's demo list and the live catalog (pages/index.html).
+slug = "dynamic-training"    # the directory name, demos/<slug>/
+title = "Dynamic training"
+summary = "Lesson D4's tiny task trained again with the mHC paper's own mixing tables, made afresh from every token in every layer (lesson D5's), through X_eTaL-ML's HC library, its gradient checked against central differences; offline runs of 800 steps replayed beside lesson D4's static ones, from two starts, a short run computed on the page beginning exactly as its record. From lesson D4's start mHC learned with dynamic tables at 12, 24 and 48 layers, as with static ones; from the paper's start it learned at 12 and not at 24 or 48 (at 48 its loss went to that of guessing evenly). The runs differ only in their starting biases: on this task the start, not the dynamic form, decided. Gains within two hundredths of 1; no NaN event."
+concepts = ["tables made from the input, trained", "a library's gradient checked", "offline runs replayed", "a result that differs, reported"]
+status = "live"              # draft | live | deferred
+order = 155                  # position in the catalog (lower first): after Dynamic mixing, before mHC compared
+track = "depth"              # start | lora | variants | subspaces | alternatives | edge | applied | depth (docs/plan.md, Tracks)
+lesson = 5                   # its number in its track (the depth track's D5b, after D5; docs/plan.md, the curriculum)
+needs = []                   # asks (docs/xetal-ML-asks.md, docs/xetal-libraries-asks.md) it waits on or works around: FM13 landed
+line = "(da, dphi, (dbp, dbq, dbr), dXt) := th3 hc:d_ynamicBack (X, dHpre, dHpost, dHres)"
+why = "One library call carries the gradient back through a token's dynamic tables, the Sinkhorn rounds, the sigmoids, the projection and the normalization: lesson D5 wrote that out in about forty lines."

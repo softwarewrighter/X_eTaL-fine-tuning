@@ -1,0 +1,44 @@
+page: loaded
+frame: question
+frame: background
+frame: rationale
+frame: purpose
+frame: summary
+frame: next
+errors: none
+found: 3 checks, all passed
+found: ok: the gradient through the HC library agrees with central differences
+found: From the paper's start, mHC with dynamic tables did not learn at this depth
+found: From lesson D4's start it learned
+found: html: <svg
+cross-reference links: 0, dead: none
+at ?mode=explorer&depth=12:
+page: loaded
+frame: question
+frame: background
+frame: rationale
+frame: purpose
+frame: summary
+frame: next
+errors: none
+found: With dynamic tables mHC learned at this depth from both starts, as it did with static ones.
+cross-reference links: 0, dead: none
+at ?mode=advanced&depth=24:
+page: loaded
+frame: question
+frame: background
+frame: rationale
+frame: purpose
+frame: summary
+frame: next
+errors: none
+found: The training program
+found: What made lesson D4's
+cross-reference links: 59, dead: none
+walk: loaded
+keyboard: an arrow changed how much is shown, and back
+walk: at the deepest mode, everything shown
+controls: 846, without a spoken name: none
+keyboard: 844 controls, reached by Tab: 844
+keyboard: Enter on a word opened "mixing table"
+touch: a tap on a word opened its explanation

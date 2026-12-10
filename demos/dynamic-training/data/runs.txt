@@ -1,0 +1,5 @@
+# The offline runs of dynamic-training: train/train.sh, from dynamic-training.xtl.
+steps = 800
+xetal_ml = 39f9ebe667686cbdb63e54f3d31808c77c6aa41b
+xetal_libraries = bf9e200b6fc6785356e02f496086afaed29720e1
+program = bc0fd720ac978112e1ae309e935bd90f5c44471e

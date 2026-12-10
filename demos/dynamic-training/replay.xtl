@@ -1,0 +1,51 @@
+#!/usr/bin/env xetal
+## The offline runs of dynamic-training replayed beside lesson D4's: the
+## records the trainer wrote (train/train.sh, data/dynamic-L.txt: a row
+## a step of the loss, the gradient size, the forward and backward
+## gains of the tokens' composite H_res, its proxy, and 1 for a NaN or
+## infinite step; data/gates-L.txt, the gating factors as trained; the
+## same from lesson D4's start, data/d4start-L.txt and
+## data/d4gates-L.txt) and
+## lesson D4's records at the same depth (data/baseline-L.txt,
+## data/hc-L.txt, data/mhc-L.txt, copied from training-at-depth with
+## its runs.txt as data/static-runs.txt), read back for one depth and
+## set side by side as charts and figures. Nothing is trained here;
+## every number was computed by dynamic-training.xtl or
+## training-at-depth.xtl, offline.
+
+"p:" u_se< "Plot"
+
+## The depth (12, 24 or 48) and the steps each run took.
+depth := "48"
+steps := 800
+base := (steps c_at 6) r_eshape n_umbers []N_GET "data/baseline-" c_at depth c_at ".txt"
+hc := (steps c_at 6) r_eshape n_umbers []N_GET "data/hc-" c_at depth c_at ".txt"
+mhc := (steps c_at 6) r_eshape n_umbers []N_GET "data/mhc-" c_at depth c_at ".txt"
+dyn := (steps c_at 6) r_eshape n_umbers []N_GET "data/dynamic-" c_at depth c_at ".txt"
+d4s := (steps c_at 6) r_eshape n_umbers []N_GET "data/d4start-" c_at depth c_at ".txt"
+gates := n_umbers []N_GET "data/gates-" c_at depth c_at ".txt"
+d4gates := n_umbers []N_GET "data/d4gates-" c_at depth c_at ".txt"
+## The five records in one list, each boxed: the plain skip, HC, mHC
+## with static tables (lesson D4), mHC with dynamic tables from the
+## paper's start and from lesson D4's (this page).
+all := (e_nclose base) c_at (e_nclose hc) c_at (e_nclose mhc) c_at (e_nclose dyn) c_at e_nclose d4s
+## Three charts: the loss and the gradient size of the five, in powers
+## of ten; the gating factors as trained from the paper's start, layer
+## by layer.
+_ := ("Loss" "step" "log10 of the loss" "plain skip" "HC" "mHC, static" "mHC, dynamic" "mHC, dynamic, D4 start") p:c_hart! '{ s -> (l_og 1 s_elect_2 d_isclose s) / l_og 10.0 } m_ap all
+_ := ("Gradient size" "step" "log10 of the gradient size" "plain skip" "HC" "mHC, static" "mHC, dynamic" "mHC, dynamic, D4 start") p:c_hart! '{ s -> (l_og 2 s_elect_2 d_isclose s) / l_og 10.0 } m_ap all
+_ := ("Gating factors as trained" "layer" "gating factor" "H_pre" "H_post" "H_res") p:c_hart! '{ k -> k s_elect_2 (((t_ally gates) d_iv 3) c_at 3) r_eshape gates } m_ap 1 2 3
+## The figures, seven for each of the five runs in that order: the
+## loss at the first and the last step, the smallest loss, the
+## gradient size and the forward gain at the last step, the largest
+## gradient size, and the count of NaN or infinite steps.
+(_, figures) := 5 '{ (k, acc) -> s := d_isclose k s_elect all; (k + 1, acc c_at (1 s_elect 1 s_elect_2 s) c_at (steps s_elect 1 s_elect_2 s) c_at ('m_in r_/ 1 s_elect_2 s) c_at (steps s_elect 2 s_elect_2 s) c_at (steps s_elect 3 s_elect_2 s) c_at ('m_ax r_/ 2 s_elect_2 s) c_at '+ r_/ 6 s_elect_2 s) } p_ower (1, 0 r_eshape 0.0)
+figures
+## The gating factors as trained from the paper's start, a layer a
+## row; then the largest and the smallest of each kind over the layers,
+## from the paper's start and from lesson D4's.
+gates
+'m_ax r_/_1 (((t_ally gates) d_iv 3) c_at 3) r_eshape gates
+'m_in r_/_1 (((t_ally gates) d_iv 3) c_at 3) r_eshape gates
+'m_ax r_/_1 (((t_ally d4gates) d_iv 3) c_at 3) r_eshape d4gates
+'m_in r_/_1 (((t_ally d4gates) d_iv 3) c_at 3) r_eshape d4gates

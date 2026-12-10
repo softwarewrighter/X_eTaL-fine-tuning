@@ -1,0 +1,241 @@
+#!/usr/bin/env xetal
+## Dynamic training: lesson D4's task and model trained with lesson
+## D5's mixing tables, made afresh from each input (the mHC paper, Xie
+## and others, arXiv:2512.24880, eq. 7 to 9). The task: each of 16
+## tokens, its successor the target. A token is looked up in an
+## embedding (16 x 8), copied to S = 4 streams, sent through L layers,
+## the streams averaged and scaled to a size of 1 (RMS), and turned
+## into 16 scores by an unembedding (8 x 16): softmax and
+## cross-entropy. In each layer and for each token, the state X (4 x
+## 8) makes its own tables: hc:d_ynamic flattens it, scales it to a
+## root-mean-square of 1, projects it by phi (32 x 24), multiplies
+## each group by its gating factor and adds its bias: H_pre = sigmoid,
+## H_post = 2 sigmoid, H_res = Sinkhorn-Knopp of the exponential, 20
+## rounds. hc:l_ayer makes the next state, H_res X + H_post' f(H_pre
+## X), f the block 8 -> 16 -> 8 with GELU. Every weight is trained
+## with Adam: the blocks, phi, the gating factors and the biases of
+## every layer, and the embeddings. The gradient runs through
+## X_eTaL-ML's HC library (hc:b_ackTop, hc:b_ackBottom,
+## hc:d_ynamicBack); the block's own is written out, as in lesson D4;
+## all of it is checked against central differences in this program.
+
+"act:" u_se< "Activations"
+"hc:" u_se< "HC"
+"k:" u_se< "Check"
+"mx:" u_se< "Matrix"
+"nn:" u_se< "NN"
+"op:" u_se< "Optim"
+"p:" u_se< "Plot"
+
+### Settings
+
+## The streams, the depth L, the steps, Adam's rate, the gating
+## factors' start (the paper's 0.01), and how many gradient entries to
+## check against central differences (0 to 10). The page's run is
+## these: 4 layers, 5 steps, 6 entries; the offline runs change L and
+## the steps and check none, since the page's run already has.
+S := 4
+L := 4
+steps := 5
+lr := 0.01
+gate := 0.01
+checks := 6
+## The biases' start: 0.0 the paper's (H_pre and H_post from biases of
+## 0, H_res's 2 I - 1), 1.0 lesson D4's (H_pre a quarter for each
+## stream, H_post lesson D4's softmax of 1 -1 -1 -1, H_res's the same).
+d4 := 0.0
+## The vocabulary, the width, the block's inner width, the batch (the
+## whole vocabulary, once each).
+V := 16
+D := 8
+F := 16
+B := 16
+Xin := V nn:o_neHot r_ange V
+Y := V nn:o_neHot 1 + (r_ange V) m_od V
+## Which token each of the B times S rows of a state belongs to: a
+## table that copies a token's row to its S streams (its transpose)
+## and adds its S streams up (itself).
+Pool := f_loat (r_ange B) '= t_able 1 + ((r_ange B * S) - 1) d_iv S
+
+### The start
+
+## Every weight in one list, theta: for each layer, W1 ((D + 1) x F,
+## its bias the last row), W2 ((F + 1) x D), the three gating factors,
+## phi (S D x (2 S + S S)), the biases of H_pre (S), of H_post (S) and
+## of H_res (S x S); then the embedding E (V x D) and the unembedding
+## U (D x V). The blocks and the embeddings as lesson D4's (the same
+## ripple), phi from lesson D5's ripple, the gating factors at gate,
+## the biases at the start d4 picks. The paper's: 0 for H_pre and
+## H_post (a sigmoid of 0 is a half: each stream's weight in the block's
+## input a half, its share of the block's output 1) and 2 I - 1 for
+## H_res (hc:s_tart, I the identity table). Lesson D4's: the bias whose
+## sigmoid is a quarter, ln(1/3), for H_pre, so the block is given the
+## streams' average; for H_post the bias b with 2 sigmoid b = w, ln(w /
+## (2 - w)), w lesson D4's weights, so they add up to 1; H_res's as the
+## paper's.
+hw := ((D + 1) * F) + (F + 1) * D
+Q := (S * D) * (2 * S) + S * S
+P := hw + 3 + Q + (2 * S) + S * S
+SD := S * D
+k1 := f_loat r_ange L * hw
+k2 := f_loat r_ange 2 * V * D
+kp := f_loat r_ange L * Q
+blocks := (L c_at hw) r_eshape 0.3 * s_in 0.37 * k1 + 0.01 * k1 * k1
+phis := (L c_at Q) r_eshape 0.5 * s_in 0.53 * kp + 0.007 * kp * kp
+gates := (L c_at 3) r_eshape gate
+w4 := r_avel nn:s_oftmax (1 c_at S) r_eshape S t_ake hc:s_tart S
+biases := L r_eplicate (1 c_at (2 * S) + S * S) r_eshape (d4 * (S r_eshape l_og 1.0 / 3.0) c_at l_og w4 / 2.0 - w4) c_at r_avel hc:s_tart S
+theta0 := (r_avel blocks c_at_2 gates c_at_2 phis c_at_2 biases) c_at 0.5 * c_os 0.29 * k2 + 0.013 * k2 * k2
+N := t_ally theta0
+
+### The jobs
+
+## A job is a start, a number of steps and a rate. The first job is
+## the training run; the others are for the gradient check: at a point
+## near the start (theta0 nudged by a ripple, so that no gradient is 0
+## by symmetry), one step at rate 0 for the gradient, and one each at
+## that point moved by h, up and down, in each entry checked.
+h := 0.000001
+thc := theta0 + 0.05 * s_in 1.3 * f_loat r_ange N
+## The entries: in layer 1, one of the block's first table, the
+## gating factor of H_pre and one number of phi; in layer 2, the gating
+## factor of H_res and one bias of H_res (in layer 1 their gradients
+## are 0: the four streams start identical, and a table whose rows sum
+## to 1 leaves identical streams as they are); one of the unembedding;
+## then, past the page's six, one of layer 1's second block table and
+## its first bias of H_pre, one number of the last layer's phi, and one
+## of the embedding.
+ab := hw + 3 + Q
+idx := checks t_ake (3 c_at hw + 1 100) c_at (P + hw + 3) c_at (P + ab + 10) c_at ((P * L) + (V * D) + 7) c_at 150 c_at (ab + 1) c_at ((P * L - 1) + hw + 503) c_at (P * L) + 5
+up := '{ i -> (thc + h * f_loat (r_ange N) = i, 1, 0.0) } m_ap idx
+down := '{ i -> (thc - h * f_loat (r_ange N) = i, 1, 0.0) } m_ap idx
+jobs := ('{ i -> (theta0, steps, lr) } m_ap 1) c_at ('{ i -> (thc, 1, 0.0) } m_ap 1) c_at up c_at down
+
+### One training step
+
+## Each step: the forward pass layer by layer, token by token, keeping
+## the state each layer was given and, for each token, the product of
+## its H_res tables (its composite, lesson D3); the loss; the backward
+## pass from the top down, each layer's tables and block recomputed
+## from the state it was given; Adam (Optim's). The record of a step:
+## the loss, the size of the gradient, the largest forward and
+## backward gain and the largest proxy over the tokens' composites
+## (hc:a_maxGain, hc:g_ainProxy), and 1 if any number of the loss or
+## the gradient is not a number (NaN) or infinite, else 0.
+runs := '{ jb -> (th0, n, rate) := d_isclose jb
+  (thN, _, _, rec, gN) := n '{ (th, m1, v1, rec, gp) ->
+    lay := (L c_at P) r_eshape (L * P) t_ake th
+    E := (V c_at D) r_eshape (V * D) t_ake (L * P) d_rop th
+    U := (D c_at V) r_eshape (V * D) d_rop (L * P) d_rop th
+    ## Forward. The state is B times S rows of D numbers, token by
+    ## token: each token's S streams start as its embedding.
+    X0 := r_avel (o_\ Pool) '+ '* i_nner Xin '+ '* i_nner E
+    (_, XL, Xs, Ps) := L '{ (l, st, Xs, Ps) ->
+      w := l s_elect lay
+      W1 := ((D + 1) c_at F) r_eshape ((D + 1) * F) t_ake w
+      W2 := ((F + 1) c_at D) r_eshape ((F + 1) * D) t_ake ((D + 1) * F) d_rop w
+      q := (hw + 3 + Q) d_rop w
+      th3 := (3 t_ake hw d_rop w, (SD c_at (2 * S) + S * S) r_eshape Q t_ake (hw + 3) d_rop w, (S t_ake q, S t_ake S d_rop q, (S c_at S) r_eshape (2 * S) d_rop q))
+      (_, st2, Ps2) := B '{ (b, out, Pn) ->
+        X := (S c_at D) r_eshape SD t_ake ((b - 1) * SD) d_rop st
+        (Hp, Hq, Hr) := th3 hc:d_ynamic X
+        (X2, _, _) := ('{ m -> r_avel (act:g_elu ((1 c_at D) r_eshape m) nn:d_ense W1) nn:d_ense W2 }, Hp, Hq, Hr) hc:l_ayer X
+        (b + 1, out c_at r_avel X2, Pn c_at r_avel Hr '+ '* i_nner (S c_at S) r_eshape (S * S) t_ake ((b - 1) * S * S) d_rop Ps)
+      } p_ower (1, 0 r_eshape 0.0, 0 r_eshape 0.0)
+      (l + 1, st2, Xs c_at st, Ps2)
+    } p_ower (1, X0, 0 r_eshape 0.0, (B * S * S) r_eshape r_avel f_loat mx:i_dentity S)
+    ## The head: each token's streams averaged, scaled to size 1,
+    ## scored, and the loss.
+    y := (Pool '+ '* i_nner ((B * S) c_at D) r_eshape XL) / f_loat S
+    r := s_qrt 0.00000001 + ('+ r_/_2 y * y) / f_loat D
+    yn := y / r '* t_able D r_eshape 1.0
+    pr := nn:s_oftmax yn '+ '* i_nner U
+    loss := Y nn:c_rossEntropy pr
+    ## Backward through the head: the scores, U, the scaling, the
+    ## average (a quarter of the gradient to each stream).
+    dz := (pr - Y) / f_loat B
+    dU := (o_\ yn) '+ '* i_nner dz
+    dyn := dz '+ '* i_nner o_\ U
+    dy := (dyn - yn * ('+ r_/_2 dyn * yn) '* t_able D r_eshape 1.0 / f_loat D) / r '* t_able D r_eshape 1.0
+    ## Backward through the layers, the last first: G is the gradient
+    ## of the loss by the state a layer handed on. For each token, the
+    ## layer above the block (hc:b_ackTop), the block (written out),
+    ## below the block (hc:b_ackBottom), and the tables back to the
+    ## gating factors, phi, the biases and the state (hc:d_ynamicBack);
+    ## the layer's gradient adds up over the tokens.
+    (_, G0, gl) := L '{ (l, G, gl) ->
+      st := (B * SD) t_ake ((l - 1) * B * SD) d_rop Xs
+      w := l s_elect lay
+      W1 := ((D + 1) c_at F) r_eshape ((D + 1) * F) t_ake w
+      W2 := ((F + 1) c_at D) r_eshape ((F + 1) * D) t_ake ((D + 1) * F) d_rop w
+      q := (hw + 3 + Q) d_rop w
+      th3 := (3 t_ake hw d_rop w, (SD c_at (2 * S) + S * S) r_eshape Q t_ake (hw + 3) d_rop w, (S t_ake q, S t_ake S d_rop q, (S c_at S) r_eshape (2 * S) d_rop q))
+      (_, gw, dst) := B '{ (b, gw, dst) ->
+        X := (S c_at D) r_eshape SD t_ake ((b - 1) * SD) d_rop st
+        (Hp, Hq, Hr) := th3 hc:d_ynamic X
+        (_, m, f) := ('{ u -> r_avel (act:g_elu ((1 c_at D) r_eshape u) nn:d_ense W1) nn:d_ense W2 }, Hp, Hq, Hr) hc:l_ayer X
+        (dXres, df, dHres, dHpost) := (Hq, Hr) hc:b_ackTop (X, f, (S c_at D) r_eshape SD t_ake ((b - 1) * SD) d_rop G)
+        ## The block: f = hh W2 + b2, hh = GELU(z), z = m W1 + b1.
+        m1 := (1 c_at D) r_eshape m
+        z := m1 nn:d_ense W1
+        hh := act:g_elu z
+        df1 := (1 c_at D) r_eshape df
+        dW2 := ((o_\ hh) '+ '* i_nner df1) c_at df1
+        dzz := (df1 '+ '* i_nner o_\ (F c_at D) r_eshape (F * D) t_ake r_avel W2) * act:d_gelu z
+        dW1 := ((o_\ m1) '+ '* i_nner dzz) c_at dzz
+        dm := r_avel dzz '+ '* i_nner o_\ (D c_at F) r_eshape (D * F) t_ake r_avel W1
+        (dXpre, dHpre) := Hp hc:b_ackBottom (X, dm)
+        (da, dphi, (dbp, dbq, dbr), dXt) := th3 hc:d_ynamicBack (X, dHpre, dHpost, dHres)
+        (b + 1, gw + (r_avel dW1) c_at (r_avel dW2) c_at da c_at (r_avel dphi) c_at dbp c_at dbq c_at r_avel dbr, dst c_at r_avel dXres + dXpre + dXt)
+      } p_ower (1, P r_eshape 0.0, 0 r_eshape 0.0)
+      (l - 1, dst, gw c_at gl)
+    } p_ower (L, r_avel ((o_\ Pool) '+ '* i_nner dy) / f_loat S, 0 r_eshape 0.0)
+    ## The embedding: every stream started as it.
+    dE := (o_\ Xin) '+ '* i_nner Pool '+ '* i_nner ((B * S) c_at D) r_eshape G0
+    g := gl c_at (r_avel dE) c_at r_avel dU
+    ## The gains of each token's composite, the largest over the tokens.
+    (_, fw, bw, px) := B '{ (b, fw, bw, px) ->
+      Hb := 1 r_eshape e_nclose (S c_at S) r_eshape (S * S) t_ake ((b - 1) * S * S) d_rop Ps
+      (gf, gb) := hc:a_maxGain Hb
+      (b + 1, fw m_ax gf, bw m_ax gb, px m_ax hc:g_ainProxy Hb)
+    } p_ower (1, 0.0, 0.0, -100.0)
+    ## Adam's step, and the record.
+    (th2, m2, v2) := (rate, f_loat 1 + (t_ally rec) d_iv 6) op:a_dam (th, m1, v1, g)
+    bad := f_loat 0 < '+ r_/ (g c_at loss) != g c_at loss
+    (th2, m2, v2, rec c_at loss c_at (s_qrt '+ r_/ g * g) c_at fw c_at bw c_at px c_at bad, g)
+  } p_ower (th0, 0.0 * th0, 0.0 * th0, 0 r_eshape 0.0, 0.0 * th0)
+  ## The gating factors as trained, a layer a row.
+  (rec, gN, o_\ 3 t_ake hw d_rop o_\ (L c_at P) r_eshape (L * P) t_ake thN) } m_ap jobs
+
+### The run
+
+## The training run's record, a row a step: loss, gradient size,
+## forward gain, backward gain, proxy, NaN or infinite; then the
+## gating factors as trained (alpha_pre, alpha_post, alpha_res, a
+## layer a row); the numbers trained: per layer, in the embeddings,
+## in all. Then its loss and gradient size as one chart, in powers of
+## ten.
+(record, _, alphas) := d_isclose 1 s_elect runs
+rows := (steps c_at 6) r_eshape record
+r_avel rows
+r_avel alphas
+P c_at (2 * V * D) c_at N
+_ := ("Loss and gradient size, each step" "step" "log10" "loss" "gradient size") p:c_hart! '{ k -> (l_og k s_elect_2 rows) / l_og 10.0 } m_ap 1 2
+
+### Checked
+
+## The gradient against central differences: for each entry checked,
+## (loss(up) - loss(down)) / 2h beside the gradient's entry. Then the
+## checks: within a thousandth of the larger of the two (or 1e-8); no
+## NaN; every token's composite within a hundred-thousandth of 1 in
+## both gains at every step.
+(_, g0, _) := d_isclose 2 s_elect runs
+(_, firsts) := (t_ally runs) '{ (k, ls) -> (rk, _, _) := d_isclose k s_elect runs; (k + 1, ls c_at 1 s_elect rk) } p_ower (1, 0 r_eshape 0.0)
+written := idx s_elect g0
+central := ((checks t_ake 2 d_rop firsts) - checks t_ake (2 + checks) d_rop firsts) / 2.0 * h
+written
+central
+c1 := "the gradient through the HC library agrees with central differences" k:t_est k:t_rue (a_bs written - central) <= 0.00000001 m_ax 0.001 * a_bs central
+c2 := "no step's loss or gradient was NaN or infinite" k:t_est k:t_rue 0.0 = '+ r_/ 6 s_elect_2 rows
+c3 := "every token's composite H_res kept both gains within a hundred-thousandth of 1" k:t_est k:t_rue 0.00001 > 'm_ax r_/ a_bs 1.0 - (3 s_elect_2 rows) c_at 4 s_elect_2 rows
+k:r_eport c1 k:a_nd c2 k:a_nd c3

@@ -64,17 +64,17 @@ pub const GRADIENT: [&str; 3] = [
 /// Part 4: what is not here.
 pub const WAITS: [&str; 2] = [
     "The fourth page trained the plain skip, HC and mHC with fixed tables, on 16 inputs at a time. Repeating that with dynamic tables means three tables for each of the 16 inputs at every layer, so the gradient the fourth page wrote out by hand, already about forty lines, has to be worked through sixteen sets of tables per layer at once, the normalization and the projection added; and each run would cost more, by an amount not measured here. That is past what reads well as a page's program.",
-    "So this page stops at one layer, checked. The layer with its gradient is asked of X_eTaL-ML, the library the lessons draw on (a Hyper-Connections layer, static or dynamic, with its way back); when it is there, the training at depth with dynamic tables becomes a page of its own, using it.",
+    "So this page stops at one layer, checked. The layer with its gradient is asked of X_eTaL-ML, the library the lessons draw on (a Hyper-Connections layer, static or dynamic, with its way back); it has since been written (X_eTaL-ML's HC library), and the next page, Dynamic training, trains at depth with dynamic tables through it.",
 ];
 
 pub const SUMMARY: [&str; 4] = [
     "**How a dynamic table is made.** The stream state flattened and normalized, one projection, a gating factor and a bias for each table, then a sigmoid for H_pre, twice a sigmoid for H_post, and Sinkhorn-Knopp of the exponential for H_res, the paper's equations 7 to 9.",
     "**What the gating factor does.** At 0 the tables are static, the same for every input; at the paper's starting 0.01 two different inputs' tables differ in the second or third decimal; larger factors let the input move them further.",
     "**Whether the rule survives.** H_res stayed doubly stochastic within a millionth for both inputs at gating factors up to 0.3; at 1 and 3, for one of these two inputs, twenty rounds of Sinkhorn-Knopp fell short, because the logits were far apart, as the second page found with fixed ones.",
-    "**What was not shown.** Training with dynamic tables, which waits on the library; the paper's models and its measured results for its dynamic mixing.",
+    "**What was not shown.** Training with dynamic tables (the next page, Dynamic training); the paper's models and its measured results for its dynamic mixing.",
 ];
 
-pub const NEXT: &str = "The last page of this track, mHC compared, sets the plain skip, HC and mHC side by side, the toy's measurements beside the Python's and the paper's, and the X_eTaL programs beside the Python's functions.";
+pub const NEXT: &str = "The next page, Dynamic training, trains lesson D4's model with these tables at 12, 24 and 48 layers. The last page of this track, mHC compared, sets the plain skip, HC and mHC side by side, the toy's measurements beside the Python's and the paper's, and the X_eTaL programs beside the Python's functions.";
 
 pub const CODE: [&str; 2] = [
     "This part is for readers who want to see the code. Nothing above depends on it. Lesson 1 says how to read X_eTaL as the page draws it. The layer is one lambda (a function written in place, between braces) mapped over a list of jobs: the two inputs, then the first input's numbers nudged up and down for the check, since a lambda can be applied only where it is written. The layer and its gradient are written out because the library does not have them yet (ask FM13 of X_eTaL-ML).",

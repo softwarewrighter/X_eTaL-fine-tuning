@@ -1,0 +1,16 @@
+[package]
+name = "dynamic-training-web"
+description = "Dynamic training: mHC trained with the paper's input-dependent tables (X_eTaL-ML's HC library) at 12, 24 and 48 layers beside lesson D4's static runs, the gradient checked, the long runs trained offline and replayed, a short run computed on the page"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[dependencies]
+lesson = { path = "../../../shared/lesson" }
+microscope = { path = "../../../work/xetal-ml/shared/microscope" }
+yew = { version = "0.21", features = ["csr"] }
+web-sys = { version = "0.3", features = ["HtmlInputElement", "Element", "EventTarget", "Document", "Window"] }
+console_error_panic_hook = "0.1"
+
+[workspace]

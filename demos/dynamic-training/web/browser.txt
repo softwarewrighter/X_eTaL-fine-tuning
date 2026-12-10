@@ -1,0 +1,13 @@
+# Text the page shows only after X_eTaL has run (scripts/browser-check.py).
+3 checks, all passed
+ok: the gradient through the HC library agrees with central differences
+From the paper's start, mHC with dynamic tables did not learn at this depth
+From lesson D4's start it learned
+html: <svg
+# 12 layers, Explorer.
+@ ?mode=explorer&depth=12
+With dynamic tables mHC learned at this depth from both starts, as it did with static ones.
+# Advanced: the programs and the trainer.
+@ ?mode=advanced&depth=24
+The training program
+What made lesson D4's
